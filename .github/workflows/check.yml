@@ -1,0 +1,41 @@
+name: Check
+
+# Runs on code changes. The bots' data-only commits (snow-report.json, garmin/**) are skipped.
+on:
+  push:
+    paths-ignore:
+      - "snow-report.json"
+      - "garmin/**"
+  pull_request:
+    paths-ignore:
+      - "snow-report.json"
+      - "garmin/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Scraper tests
+        run: |
+          pip install --quiet pytest
+          python -m pytest -q tests
+      - name: Service worker shell files exist
+        run: node tests/check_sw_shell.js
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Page loads without errors
+        run: node tests/smoke.js

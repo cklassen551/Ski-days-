@@ -284,6 +284,7 @@ a.chip{text-decoration:none;color:var(--ink);background:var(--bg2);border:1px so
 .verItem ul{margin:6px 0 0 18px;padding:0;font-size:13px;color:var(--mute)}
 .srcLine{font-size:12px;color:var(--mute);margin-top:8px}
 .srcLine.ok{color:#8fe3b0}
+.srcLine .staleNote{color:var(--mute)}
 .srcPill.ok{border-color:#2fbf71;color:#8fe3b0}
 .ticketsMore{width:100%;margin:2px 0 12px;padding:12px;border-radius:14px;font-weight:700;border:1px dashed var(--line);background:rgba(255,255,255,.04)}
 .photoMissing{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px dashed #cddbeb;font-size:12px;color:#4a6584}
@@ -1568,7 +1569,7 @@ function hillPills(r){
 const hasHillMeasures = r => r && r.official && (r.official.mid_cm != null || r.official.new7_cm != null || r.official.season_cm != null);
 function sourceLine(r){
   const o = r && r.official;
-  if (o) return `<div class="srcLine ok">✅ ${esc(o.source_name && o.source_name !== "OnTheSnow" ? o.source_name : "Official hill report")} · ${fmtDate(o.updated)}${o.closed ? " · not open yet" : o.lifts_total ? ` · ${o.lifts_open}/${o.lifts_total} lifts open` : ""}${o.summit_cm != null ? ` · summit ${o.summit_cm} cm` : ""}</div>`;
+  if (o) return `<div class="srcLine ok">✅ ${esc(o.source_name && o.source_name !== "OnTheSnow" ? o.source_name : "Official hill report")} · ${fmtDate(o.updated)}${o.closed ? " · not open yet" : o.lifts_total ? ` · ${o.lifts_open}/${o.lifts_total} lifts open` : ""}${o.summit_cm != null ? ` · summit ${o.summit_cm} cm` : ""}${o.stale ? ` <span class="staleNote">· report may be out of date</span>` : ""}</div>`;
   return `<div class="srcLine">📡 Forecast model estimate${regionOf(hillById(r.id)) === "rockies" ? " · no hill report today" : ""}</div>`;
 }
 
