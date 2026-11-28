@@ -23,9 +23,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      # Exits non-zero (so the run fails and GitHub emails the owner) if every hill failed
+      # or a hill has been stale for over 48 h. The file is still written first, keeping
+      # each failed hill's last good numbers marked "stale"; the save step below still runs.
+      # Only rewrites the file when hill data changes (not for timestamps or error wording).
       - name: Read hill snow reports
         run: python3 scripts/scrape_snow.py snow-report.json
       - name: Save if changed
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "snow-report-bot"
           git config user.email "snow-report-bot@users.noreply.github.com"

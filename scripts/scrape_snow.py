@@ -3,6 +3,13 @@
 
 Source: OnTheSnow ski report pages, which republish each resort's own daily report.
 Runs hourly from .github/workflows/snow-reports.yml. Standard library only.
+
+Sanity guard: each hill's numbers are range-checked. A hill that can't be read, or reads as
+nonsense, keeps its previous good values and is marked "stale" (with "stale_since" and "error").
+The script exits non-zero (failing the workflow, so GitHub emails the owner) when every hill
+failed this run, or when any hill has been stale for more than STALE_LIMIT_H hours.
+The file is only rewritten when the hill data or the set of failing hills changes.
+Tests: python3 -m pytest tests/
 """
 import html, json, re, sys, time, urllib.request
 from datetime import datetime, timezone, timedelta
@@ -132,17 +139,88 @@ def sunshine(now):
 
 RESORT_READERS = {"louise": lake_louise, "sunshine": sunshine}
 
-def main(path):
-    now = datetime.now(timezone(timedelta(hours=-7)))   # Mountain Standard Time
-    try:
-        old = json.load(open(path))
-    except Exception:
-        old = {}
+# ---------- Sanity checks: never let a site redesign overwrite good data with garbage ----------
+STALE_LIMIT_H = 48           # a hill stale for longer than this fails the workflow (GitHub emails the owner)
+LIMITS = {                   # plausible ranges in cm; anything outside means the page was misread
+    "overnight_cm": 150, "new24_cm": 250, "new48_cm": 400, "new7_cm": 800, "recent_total_cm": 800,
+    "mid_overnight_cm": 150, "mid_new24_cm": 250, "mid_new7_cm": 800,
+    "base_cm": 1200, "mid_cm": 1200, "summit_cm": 1200, "season_cm": 3000, "mid_season_cm": 3000,
+}
+SNOW_KEYS = ("new24_cm", "base_cm", "mid_cm", "recent_total_cm", "new7_cm")
+STATUS_KEYS = ("stale", "stale_since", "error")   # optional fields this script adds; the page treats them as extras
+
+def problems(h, now):
+    """Return a list of reasons this hill report looks wrong (empty list = looks fine)."""
+    if not isinstance(h, dict): return ["not a report"]
+    bad = []
+    for k, top in LIMITS.items():
+        v = h.get(k)
+        if v is None: continue
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or v != v or not 0 <= v <= top:
+            bad.append(f"{k}={v!r} out of range")
+    for d in h.get("days") or []:
+        v = d.get("cm") if isinstance(d, dict) else None
+        if not isinstance(v, (int, float)) or not 0 <= v <= LIMITS["new24_cm"]: bad.append(f"day {d!r} out of range")
+    for a, b, top in (("lifts_open", "lifts_total", 100), ("runs_open", "runs_total", 600)):
+        o, t = h.get(a), h.get(b)
+        if t is not None and not (isinstance(t, int) and 0 < t <= top): bad.append(f"{b}={t!r} implausible")
+        if o is not None and not (isinstance(o, int) and 0 <= o <= (t if isinstance(t, int) else top)): bad.append(f"{a}={o!r} implausible")
+    u = h.get("updated")
+    if u is not None:
+        try:
+            ud = datetime.strptime(u, "%Y-%m-%d").date()
+            if ud > (now + timedelta(days=2)).date() or ud < (now - timedelta(days=400)).date(): bad.append(f"updated={u} implausible")
+        except (TypeError, ValueError): bad.append(f"updated={u!r} not a date")
+    if not any(h.get(k) is not None for k in SNOW_KEYS) and not (h.get("closed") and u):
+        bad.append("no snow numbers found")
+    return bad
+
+def merge(old, fresh, errors, now):
+    """Combine this run's good reports with the previous file.
+
+    A hill that failed or looked implausible keeps its previous good values, marked stale.
+    Returns (data, alarms); alarms non-empty means the workflow should fail loudly."""
+    stamp = now.isoformat(timespec="minutes")
+    prev_hills = old.get("hills") or {}
+    hills, alarms = {}, []
+    for hid in HILLS:
+        new = fresh.get(hid)
+        if new is not None:
+            bad = problems(new, now)
+            if bad:
+                errors[hid] = "implausible: " + "; ".join(bad)[:200]
+                new = None
+        if new is not None:
+            hills[hid] = new
+            continue
+        prev = prev_hills.get(hid)
+        if prev is None: continue      # never had a good report; nothing to show
+        prev = dict(prev)
+        if not prev.get("stale"):
+            prev["stale"] = True
+            prev["stale_since"] = stamp
+            prev["error"] = (errors.get(hid) or "not read this run")[:200]
+        hills[hid] = prev
+        try:
+            since = datetime.fromisoformat(prev["stale_since"])
+            hours = (now - since).total_seconds() / 3600
+        except (KeyError, TypeError, ValueError):
+            hours = STALE_LIMIT_H + 1
+        if hours > STALE_LIMIT_H:
+            alarms.append(f"{hid}: stale for {hours:.0f} h ({prev.get('error')})")
+    if not any(not h.get("stale") for h in hills.values()):
+        alarms.insert(0, "every hill failed this run: the source pages may have changed")
+    return {"source": "OnTheSnow (resort-reported)", "hills": hills, "errors": errors}, alarms
+
+def scrape(now):
+    """Read every hill. Returns ({hill id: report}, {key: error message})."""
     hills, errors = {}, {}
     for hid, paths in HILLS.items():
         if hid in RESORT_READERS:
             try: own = RESORT_READERS[hid](now)
             except Exception as e: own = None; errors[hid + "_resort"] = str(e)[:200]
+            if own and problems(own, now):
+                errors[hid + "_resort"] = "implausible: " + "; ".join(problems(own, now))[:200]; own = None
             if own:
                 own.setdefault("updated", now.date().isoformat())
                 # fill gaps (lifts, closed flag, summit) from OnTheSnow below, but keep the resort's own numbers
@@ -168,19 +246,38 @@ def main(path):
                 break
             last = f"{p}: page loaded but no snow report found"
         else:
-            errors[hid] = last
-        time.sleep(1.5)   # be polite
-    # keep a hill's last good report if this run failed for it
-    for hid, prev in (old.get("hills") or {}).items():
-        if hid not in hills and hid in HILLS:
-            hills[hid] = prev
-    data = {"source": "OnTheSnow (resort-reported)", "hills": hills, "errors": errors}
-    if {k: old.get(k) for k in data} == data:
-        print("No changes."); return
-    data["generated"] = now.isoformat(timespec="minutes")
-    with open(path, "w") as f:
-        json.dump(data, f, indent=1, sort_keys=True)
-    print(f"Wrote {len(hills)} hills, {len(errors)} errors: {errors}")
+            if hid not in hills: errors[hid] = last
+        if SLEEP: time.sleep(SLEEP)   # be polite
+    return hills, errors
+
+SLEEP = 1.5
+
+def same_content(old, data):
+    """True when nothing a reader cares about changed: same hills, same failing hills.
+    Ignores 'generated' and the wording of error messages, so retries and timeouts don't cause commits."""
+    return (old.get("hills") == data["hills"] and old.get("source") == data["source"]
+            and sorted(old.get("errors") or {}) == sorted(data["errors"]))
+
+def main(path):
+    now = datetime.now(timezone(timedelta(hours=-7)))   # Mountain Standard Time
+    try:
+        old = json.load(open(path))
+    except Exception:
+        old = {}
+    fresh, errors = scrape(now)
+    data, alarms = merge(old, fresh, errors, now)
+    if same_content(old, data):
+        print("No changes.")
+    else:
+        data["generated"] = now.isoformat(timespec="minutes")
+        with open(path, "w") as f:
+            json.dump(data, f, indent=1, sort_keys=True)
+            f.write("\n")
+        print(f"Wrote {len(data['hills'])} hills, {len(errors)} errors: {errors}")
+    if alarms:
+        print("SNOW REPORT PROBLEM:\n  " + "\n  ".join(alarms), file=sys.stderr)
+        return 1
+    return 0
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "snow-report.json")
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "snow-report.json"))
