@@ -23,7 +23,7 @@ build step and no server.
   `snow-report.json` only when the hill data changes. If a hill's page can't be read or gives
   implausible numbers, its last good report is kept and marked `stale`; the app then shows
   "report may be out of date". The run fails (and GitHub emails you) if every hill fails or a
-  hill stays stale for more than 48 hours.
+  hill stays stale for more than 48 hours. That check fails only the 8 am run, so you get at most one email a day.
 - **Garmin sync** (`.github/workflows/garmin-sync.yml`, twice a day): needs the `GARMIN_API_KEY`
   and `GARMIN_PASSPHRASE` repository secrets; see the top of `scripts/garmin_sync.py`.
 - **Check** (`.github/workflows/check.yml`, on code pushes and pull requests): runs the tests below.

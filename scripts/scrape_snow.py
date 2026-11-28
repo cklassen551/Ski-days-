@@ -6,8 +6,9 @@ Runs hourly from .github/workflows/snow-reports.yml. Standard library only.
 
 Sanity guard: each hill's numbers are range-checked. A hill that can't be read, or reads as
 nonsense, keeps its previous good values and is marked "stale" (with "stale_since" and "error").
-The script exits non-zero (failing the workflow, so GitHub emails the owner) when every hill
-failed this run, or when any hill has been stale for more than STALE_LIMIT_H hours.
+Once a day (the run in hour ALARM_HOUR, Mountain time) the script exits non-zero (failing the
+workflow, so GitHub emails the owner) when every hill failed this run, or when any hill has been
+stale for more than STALE_LIMIT_H hours. Other runs only print the problem, so it's one email a day.
 The file is only rewritten when the hill data or the set of failing hills changes.
 Tests: python3 -m pytest tests/
 """
@@ -141,6 +142,7 @@ RESORT_READERS = {"louise": lake_louise, "sunshine": sunshine}
 
 # ---------- Sanity checks: never let a site redesign overwrite good data with garbage ----------
 STALE_LIMIT_H = 48           # a hill stale for longer than this fails the workflow (GitHub emails the owner)
+ALARM_HOUR = 8               # only the run in this hour (Mountain time) fails on a problem: one email a day
 LIMITS = {                   # plausible ranges in cm; anything outside means the page was misread
     "overnight_cm": 150, "new24_cm": 250, "new48_cm": 400, "new7_cm": 800, "recent_total_cm": 800,
     "mid_overnight_cm": 150, "mid_new24_cm": 250, "mid_new7_cm": 800,
@@ -276,7 +278,9 @@ def main(path):
         print(f"Wrote {len(data['hills'])} hills, {len(errors)} errors: {errors}")
     if alarms:
         print("SNOW REPORT PROBLEM:\n  " + "\n  ".join(alarms), file=sys.stderr)
-        return 1
+        if now.hour == ALARM_HOUR:
+            return 1
+        print(f"(Not failing this run: problems fail only the daily {ALARM_HOUR}:00 run.)", file=sys.stderr)
     return 0
 
 if __name__ == "__main__":

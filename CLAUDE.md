@@ -19,7 +19,7 @@ Static PWA on GitHub Pages (served from `main`). No build step, no package.json,
 ## Workflows
 - `snow-reports.yml` - hourly. Scraper validates each hill (`problems()`); failed or implausible
   hills keep previous values with `stale`, `stale_since`, `error`. Exits 1 if all hills fail or one
-  is stale > 48 h (`STALE_LIMIT_H`); the save step still runs. Writes the file only when hills or the
+  is stale > 48 h (`STALE_LIMIT_H`), but only in the daily `ALARM_HOUR` (8 am Mountain) run, so one email a day; the save step still runs. Writes the file only when hills or the
   set of error keys change (`same_content()`), so timestamps alone don't create commits.
 - `garmin-sync.yml` - twice daily, needs repo secrets.
 - `check.yml` - pytest, SHELL check, Playwright smoke test. Ignores data-only commits.

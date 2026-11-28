@@ -156,10 +156,18 @@ def test_main_redesign_keeps_old_data(tmp_path, monkeypatch):
     assert set(out["hills"]) == {"whistler", "castle"}
 
 
-def test_main_everything_broken_exits_nonzero(tmp_path, monkeypatch):
+def test_main_everything_broken_exits_nonzero_in_alarm_hour(tmp_path, monkeypatch):
+    monkeypatch.setattr(ss, "ALARM_HOUR", NOW.hour)
     old = {"hills": {"whistler": dict(GOOD)}}
     code, out = run_main(tmp_path, monkeypatch, {}, old)
     assert code == 1 and out["hills"]["whistler"]["stale"] is True
+
+
+def test_main_everything_broken_only_warns_outside_alarm_hour(tmp_path, monkeypatch):
+    monkeypatch.setattr(ss, "ALARM_HOUR", (NOW.hour + 1) % 24)
+    old = {"hills": {"whistler": dict(GOOD)}}
+    code, out = run_main(tmp_path, monkeypatch, {}, old)
+    assert code == 0 and out["hills"]["whistler"]["stale"] is True
 
 
 def test_main_unchanged_data_does_not_rewrite(tmp_path, monkeypatch):
