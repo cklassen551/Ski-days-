@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-11-29T12:14-07:00",
+ "generated": "2026-11-29T18:22-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 25,
@@ -26,10 +26,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "lifts_open": 0,
    "lifts_total": 16,
    "new24_cm": 0,
@@ -60,10 +60,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 5,
@@ -92,10 +92,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "new24_cm": 0,
    "new48_cm": 13,
    "recent_total_cm": 28,
@@ -125,10 +125,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "lifts_open": 0,
    "lifts_total": 5,
    "new24_cm": 0,
@@ -159,10 +159,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 5,
@@ -213,10 +213,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "lifts_open": 3,
    "lifts_total": 7,
    "mid_cm": 20,
@@ -250,10 +250,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "lifts_open": 3,
    "lifts_total": 6,
    "mid_cm": 38,
@@ -288,10 +288,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "lifts_open": 2,
    "lifts_total": 7,
    "new24_cm": 0,
@@ -325,10 +325,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 0,
@@ -357,10 +357,10 @@
     },
     {
      "cm": 1,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "new24_cm": 1,
    "new48_cm": 4,
    "recent_total_cm": 81,
@@ -390,10 +390,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "lifts_open": 5,
    "lifts_total": 13,
    "mid_cm": 30,
@@ -447,10 +447,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sun"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sun",
    "lifts_open": 12,
    "lifts_total": 26,
    "new24_cm": 0,
