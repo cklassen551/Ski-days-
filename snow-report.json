@@ -2,16 +2,12 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-11-30T04:33-07:00",
+ "generated": "2026-11-30T19:00-07:00",
  "hills": {
   "bigwhite": {
-   "base_cm": 25,
+   "base_cm": 23,
    "closed": true,
    "days": [
-    {
-     "cm": 5,
-     "label": "Wed"
-    },
     {
      "cm": 15,
      "label": "Thu"
@@ -27,25 +23,25 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "lifts_open": 0,
    "lifts_total": 16,
    "new24_cm": 0,
    "new48_cm": 0,
-   "recent_total_cm": 20,
+   "recent_total_cm": 15,
    "source_name": "OnTheSnow",
-   "updated": "2026-11-29",
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/british-columbia/big-white/skireport"
   },
   "castle": {
    "closed": true,
    "days": [
-    {
-     "cm": 0,
-     "label": "Wed"
-    },
     {
      "cm": 0,
      "label": "Thu"
@@ -61,23 +57,23 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 5,
    "source_name": "OnTheSnow",
-   "updated": "2026-11-29",
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/alberta/castle-mountain/skireport"
   },
   "fernie": {
    "closed": true,
    "days": [
-    {
-     "cm": 2,
-     "label": "Wed"
-    },
     {
      "cm": 3,
      "label": "Thu"
@@ -93,14 +89,18 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "new24_cm": 0,
-   "new48_cm": 13,
+   "new48_cm": 0,
    "recent_total_cm": 28,
    "source_name": "OnTheSnow",
-   "updated": "2026-11-29",
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/british-columbia/fernie-alpine/skireport"
   },
   "kickinghorse": {
@@ -125,10 +125,10 @@
     },
     {
      "cm": 1,
-     "label": "Today"
+     "label": "Mon"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Mon",
    "lifts_open": 0,
    "lifts_total": 5,
    "new24_cm": 1,
@@ -141,10 +141,6 @@
   "kimberley": {
    "closed": true,
    "days": [
-    {
-     "cm": 0,
-     "label": "Wed"
-    },
     {
      "cm": 3,
      "label": "Thu"
@@ -160,14 +156,18 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 5,
    "source_name": "OnTheSnow",
-   "updated": "2026-11-29",
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
@@ -187,7 +187,7 @@
    "runs_total": 171,
    "season_cm": 59,
    "source_name": "Lake Louise snow report",
-   "summit_cm": 25,
+   "summit_cm": 30,
    "updated": "2026-11-30",
    "upper_label": "Back Bowls",
    "url": "https://reports.skilouise.com/"
@@ -195,10 +195,6 @@
   "marmot": {
    "closed": false,
    "days": [
-    {
-     "cm": 0,
-     "label": "Wed"
-    },
     {
      "cm": 0,
      "label": "Thu"
@@ -214,9 +210,13 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "lifts_open": 3,
    "lifts_total": 7,
    "mid_cm": 20,
@@ -226,16 +226,12 @@
    "runs_open": 2,
    "runs_total": 91,
    "source_name": "OnTheSnow",
-   "updated": "2026-11-29",
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/alberta/marmot-basin/skireport"
   },
   "nakiska": {
    "closed": false,
    "days": [
-    {
-     "cm": 0,
-     "label": "Wed"
-    },
     {
      "cm": 0,
      "label": "Thu"
@@ -251,9 +247,13 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "lifts_open": 3,
    "lifts_total": 6,
    "mid_cm": 38,
@@ -272,10 +272,6 @@
    "days": [
     {
      "cm": 0,
-     "label": "Wed"
-    },
-    {
-     "cm": 0,
      "label": "Thu"
     },
     {
@@ -289,28 +285,28 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 1,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "lifts_open": 2,
    "lifts_total": 7,
-   "new24_cm": 0,
+   "new24_cm": 1,
    "new48_cm": 1,
-   "recent_total_cm": 1,
+   "recent_total_cm": 2,
    "runs_open": 3,
    "runs_total": 60,
    "source_name": "OnTheSnow",
    "summit_cm": 36,
-   "updated": "2026-11-29",
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/alberta/ski-banff-norquay/skireport"
   },
   "panorama": {
    "closed": true,
    "days": [
-    {
-     "cm": 0,
-     "label": "Wed"
-    },
     {
      "cm": 0,
      "label": "Thu"
@@ -326,23 +322,23 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 0,
    "source_name": "OnTheSnow",
-   "updated": "2026-11-29",
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/british-columbia/panorama-mountain-village/skireport"
   },
   "revelstoke": {
    "closed": true,
    "days": [
-    {
-     "cm": 28,
-     "label": "Wed"
-    },
     {
      "cm": 43,
      "label": "Thu"
@@ -358,24 +354,24 @@
     {
      "cm": 1,
      "label": "Sun"
+    },
+    {
+     "cm": 3,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
-   "new24_cm": 1,
+   "latest_label": "Mon",
+   "new24_cm": 3,
    "new48_cm": 4,
-   "recent_total_cm": 81,
+   "recent_total_cm": 56,
    "source_name": "OnTheSnow",
-   "updated": "2026-11-29",
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/british-columbia/revelstoke-mountain/skireport"
   },
   "sunpeaks": {
-   "base_cm": 36,
+   "base_cm": 41,
    "closed": false,
    "days": [
-    {
-     "cm": 1,
-     "label": "Wed"
-    },
     {
      "cm": 3,
      "label": "Thu"
@@ -391,34 +387,39 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 5,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "lifts_open": 5,
    "lifts_total": 13,
-   "mid_cm": 30,
-   "new24_cm": 0,
-   "new48_cm": 0,
-   "recent_total_cm": 5,
+   "mid_cm": 36,
+   "new24_cm": 5,
+   "new48_cm": 5,
+   "recent_total_cm": 8,
    "runs_open": 5,
    "runs_total": 144,
    "source_name": "OnTheSnow",
-   "summit_cm": 36,
-   "updated": "2026-11-29",
+   "summit_cm": 41,
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/british-columbia/sun-peaks/skireport"
   },
   "sunshine": {
-   "base_cm": 47,
+   "base_cm": 48,
    "closed": false,
    "lifts_open": 5,
    "lifts_total": 12,
-   "mid_cm": 40,
+   "mid_cm": 41,
    "mid_new7_cm": 14,
    "new24_cm": 1,
-   "new7_cm": 14,
+   "new7_cm": 15,
+   "overnight_cm": 1,
    "runs_open": 17,
    "runs_total": 140,
-   "season_cm": 78,
+   "season_cm": 81,
    "source_name": "Sunshine Village mountain report",
    "summit_cm": 48,
    "updated": "2026-11-30",
@@ -426,13 +427,9 @@
    "url": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions"
   },
   "whistler": {
-   "base_cm": 97,
+   "base_cm": 94,
    "closed": false,
    "days": [
-    {
-     "cm": 28,
-     "label": "Wed"
-    },
     {
      "cm": 20,
      "label": "Thu"
@@ -448,19 +445,23 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 5,
+     "label": "Mon"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Mon",
    "lifts_open": 12,
    "lifts_total": 26,
-   "new24_cm": 0,
-   "new48_cm": 1,
-   "recent_total_cm": 51,
-   "runs_open": 30,
+   "new24_cm": 5,
+   "new48_cm": 5,
+   "recent_total_cm": 28,
+   "runs_open": 42,
    "runs_total": 295,
    "source_name": "OnTheSnow",
-   "summit_cm": 97,
-   "updated": "2026-11-29",
+   "summit_cm": 94,
+   "updated": "2026-11-30",
    "url": "https://www.onthesnow.com/british-columbia/whistler-blackcomb/skireport"
   }
  },
