@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1d33">
 <title>Ski Days</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://avcan-services-api.prod.avalanche.ca https://www.reddit.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://avcan-services-api.prod.avalanche.ca https://www.reddit.com https://skidays-alerts.goflywx.workers.dev; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -530,21 +530,12 @@ button.primary{background:#d9603a;border-color:#d9603a;box-shadow:none}
   <button id="sShare" style="width:100%;margin-bottom:8px">📤 Share Ski Days with friends</button>
   <div class="row"><input id="sSiri" readonly><button id="sSiriCopy" style="flex:0 0 auto">Copy</button></div>
   <h2 class="display">🔔 Pow alerts</h2>
-  <p class="mute small">Get a notification on your phone when a hill you pick reports a big dump, even with the app closed. The GitHub bot checks the hills' own reports every hour from about 5 to noon.</p>
+  <p class="mute small">Get a notification on your phone when a hill you pick reports a big dump, even with the app closed. Hills are checked every hour from about 5 am to noon.</p>
   <div id="paHills"></div>
   <label>Alert me at</label>
   <select id="paMin"><option value="5">5 cm or more</option><option value="10">10 cm or more</option><option value="15">15 cm or more</option><option value="20">20 cm or more</option><option value="30">30 cm or more</option></select>
   <button id="paOn" class="primary" style="width:100%;margin-top:10px">🔔 Turn on pow alerts</button>
-  <div id="paSetup" style="display:none;margin-top:10px">
-    <ol class="small" style="padding-left:18px;line-height:1.5">
-      <li>Tap <b>Copy setup code</b>. Keep it private: it lets whoever has it send notifications to this phone.</li>
-      <li>Open <a href="https://github.com/klassen580/Ski-days-/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub → New secret</a>, name it <code>PUSH_CONFIG</code>, paste the code and save. (Already have it? Open it and paste over it.)</li>
-      <li>To test: GitHub → <b>Actions</b> → <b>Pow alerts</b> → <b>Run workflow</b>. A test alert should arrive within a minute.</li>
-    </ol>
-    <textarea id="paCode" readonly style="width:100%;min-height:70px;font-size:11px"></textarea>
-    <button id="paCopy" style="width:100%;margin-top:6px">📋 Copy setup code</button>
-    <p class="mute small">Changed the hills or the amount? Tap Turn on again and update the secret with the new code.</p>
-  </div>
+  <div class="row" id="paMore" style="margin-top:8px;display:none"><button id="paTest">📨 Send a test</button><button id="paOff" class="danger">Turn off</button></div>
   <div id="paStatus" class="mute small" style="margin-top:8px"></div>
   <h2 class="display">⌚ Garmin</h2>
   <p class="mute small">Bring in runs, vertical, distance, top speed and your track from your Garmin watch. On the Garmin Connect website open a ski activity, tap the ⚙️ gear icon, then <b>Export Original</b>. Pick the downloaded file (the .zip is fine) here.</p>
@@ -1196,10 +1187,16 @@ $("chSave").onclick = () => {
   fillHillForm(null); $("sHome").innerHTML = hillOptions($("sHome").value); renderCustomHills(); render();
   if (report) report.at = 0; loadReport(false);   // pull snow data for the new hill
 };
-// ---------- Pow alerts: push notifications sent by the GitHub job (scripts/pow_alerts.py) ----------
+// ---------- Pow alerts: push notifications from the skidays-alerts Cloudflare Worker (worker/alerts.js) ----------
+const ALERTS_API = "https://skidays-alerts.goflywx.workers.dev";
 const paStore = { get(){ try { return JSON.parse(localStorage.getItem("skidays.alerts")) || {}; } catch(e){ return {}; } },
   set(o){ try { localStorage.setItem("skidays.alerts", JSON.stringify(o)); } catch(e){} } };
-const b64urlBytes = buf => { let x = ""; new Uint8Array(buf).forEach(b => x += String.fromCharCode(b)); return btoa(x).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const b64urlToBytes = s => { const b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function paApi(path, body){
+  const r = await fetch(ALERTS_API + path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  const j = await r.json().catch(() => ({})); if (!r.ok || j.ok === false) throw new Error(j.error || `Alert service answered ${r.status}`); return j;
+}
+const paReg = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("The app's offline helper isn't running yet. Reload and try again.")), 8000))]);
 function renderAlertSettings(){
   const box = $("paHills"); if (!box) return;
   const pa = paStore.get(), cur = pa.hills || [homeHill()];
@@ -1207,34 +1204,41 @@ function renderAlertSettings(){
   box.innerHTML = ids.length ? `<label>Hills to watch</label>` + ids.map(id => `<label class="tsOpt"><input type="checkbox" value="${esc(id)}" ${cur.includes(id) ? "checked" : ""}> ${esc(hillById(id).name)}</label>`).join("")
     : `<div class="mute small">Hill list is still loading. Close and reopen Settings in a moment.</div>`;
   $("paMin").value = String(pa.min || 10);
-  $("paOn").textContent = pa.on ? "🔔 Update pow alerts" : "🔔 Turn on pow alerts";
-  fetch("alerts/status.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(st => {
-    if (st && st.message) $("paStatus").innerHTML = `${st.ok ? "✅" : "⚠️"} ${esc(st.message)}`;
-  }).catch(() => {});
+  $("paOn").textContent = pa.on ? "🔔 Save alert changes" : "🔔 Turn on pow alerts";
+  $("paMore").style.display = pa.on ? "" : "none";
+  $("paStatus").textContent = pa.on ? `✅ On: ${(pa.hills || []).map(id => hillById(id).name).join(", ")} at ${pa.min || 10} cm or more.` : "";
 }
-function paMsg(m){ $("paStatus").innerHTML = esc(m); toast(m.length < 90 ? m : "Pow alerts couldn't be turned on"); }
+function paMsg(m){ $("paStatus").textContent = m; toast(m.length < 90 ? m : "Pow alerts didn't work"); }
 $("paOn").onclick = async () => {
   if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window))
     return paMsg(PLATFORM === "ios" && !isInstalled() ? "On iPhone, alerts only work in the home-screen app. Add Ski Days to your home screen, open it from there, and try again." : "This browser can't receive push alerts.");
   const sel = [...$("paHills").querySelectorAll("input:checked")].map(i => i.value);
   if (!sel.length) return toast("Pick at least one hill to watch");
+  const btn = $("paOn"); btn.disabled = true;
   try {
-    const perm = await Notification.requestPermission();
-    if (perm !== "granted") return paMsg("Notifications are blocked. Allow them for Ski Days in your phone's settings, then try again.");
-    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("The app's offline helper isn't running yet. Reload and try again.")), 8000))]);
-    const old = await reg.pushManager.getSubscription(); if (old) await old.unsubscribe().catch(() => {});
-    const kp = await crypto.subtle.generateKey({name: "ECDSA", namedCurve: "P-256"}, true, ["sign", "verify"]);
-    const pub = await crypto.subtle.exportKey("raw", kp.publicKey), jwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
-    const sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: new Uint8Array(pub)});
+    if (await Notification.requestPermission() !== "granted") return paMsg("Notifications are blocked. Allow them for Ski Days in your phone's settings, then try again.");
+    const reg = await paReg(), {key} = await paApi("/vapid");
+    let sub = await reg.pushManager.getSubscription();
+    const same = sub && sub.options && sub.options.applicationServerKey && b64urlToBytes(key).every((b, i) => b === new Uint8Array(sub.options.applicationServerKey)[i]);
+    if (sub && !same){ await sub.unsubscribe().catch(() => {}); sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64urlToBytes(key)});
     const min = +$("paMin").value || 10, names = {}; sel.forEach(id => names[id] = hillById(id).name);
-    const code = b64urlBytes(new TextEncoder().encode(JSON.stringify({sub: sub.toJSON(), d: jwk.d, x: jwk.x, y: jwk.y, hills: sel, min, names})));
-    paStore.set({on: true, hills: sel, min, at: Date.now()});
-    $("paCode").value = code; $("paSetup").style.display = ""; $("paOn").textContent = "🔔 Update pow alerts";
-    $("paStatus").textContent = "Almost done: copy the setup code into GitHub (steps above).";
-    $("paSetup").scrollIntoView({behavior: "smooth", block: "start"});
+    await paApi("/subscribe", {sub: sub.toJSON(), hills: sel, min, names});
+    paStore.set({on: true, hills: sel, min, endpoint: sub.endpoint, at: Date.now()});
+    renderAlertSettings(); toast("Pow alerts are on ❄️ Tap “Send a test” to check");
   } catch(e){ paMsg("Couldn't turn on alerts: " + (e.message || e)); }
+  finally { btn.disabled = false; }
 };
-$("paCopy").onclick = async () => { try { await navigator.clipboard.writeText($("paCode").value); toast("Setup code copied. Paste it into the PUSH_CONFIG secret"); } catch(e){ $("paCode").select(); toast("Select all and copy the code"); } };
+$("paTest").onclick = async () => {
+  try { const reg = await paReg(), sub = await reg.pushManager.getSubscription(); if (!sub) throw new Error("This phone isn't signed up. Tap Turn on again.");
+    await paApi("/test", {endpoint: sub.endpoint}); toast("Test sent. It should pop up in a few seconds"); }
+  catch(e){ paMsg(e.message); }
+};
+$("paOff").onclick = async () => {
+  try { const reg = await paReg(), sub = await reg.pushManager.getSubscription();
+    if (sub){ await paApi("/unsubscribe", {endpoint: sub.endpoint}).catch(() => {}); await sub.unsubscribe().catch(() => {}); } } catch(e){}
+  paStore.set({...paStore.get(), on: false}); renderAlertSettings(); toast("Pow alerts are off");
+};
 function openSettings(){
   renderAlertSettings();
   $("sHome").innerHTML = hillOptions(homeHill());
@@ -3835,8 +3839,9 @@ function renderHomeHelp(){
 }
 
 // ---------- Version tracker ----------
-const APP_VERSION = "2026-12-02b";
+const APP_VERSION = "2026-12-02c";
 const CHANGELOG = [
+  ["2026-12-02c", "Pow alerts for everyone", ["Anyone using Ski Days can now turn on pow alerts right in Settings, no GitHub setup", "Send a test alert or turn alerts off with one tap"]],
   ["2026-12-02b", "Hardening + pow alerts", ["Real pow-day notifications on your phone, even with the app closed (Settings → Pow alerts)", "Log more than one hill on the same day", "Extra security lock-down: the app can only talk to the weather, avalanche and Reddit services it needs", "Garmin passphrase strength check", "Snow cards say when a hill's own report couldn't be read", "Reddit tips load faster and are remembered for a week"]],
   ["2026-12-02a", "Security fixes", ["Fixed a hole where a booby-trapped shared trip link could run code in the app", "The offline cache no longer grows every time the app opens"]],
   ["2026-11-27d", "Garmin auto-sync", ["Garmin blocks web apps, so a GitHub job now fetches your Garmin ski days twice a day", "Days are stored locked with your passphrase; Ski Days unlocks and adds them when you open it", "Set up in Settings → Garmin → Auto-sync"]],

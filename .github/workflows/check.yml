@@ -29,7 +29,7 @@ jobs:
           node-version: "22"
       - name: Scraper tests
         run: |
-          pip install --quiet pytest
+          pip install --quiet pytest cryptography
           python -m pytest -q tests
       - name: Service worker shell files exist
         run: node tests/check_sw_shell.js

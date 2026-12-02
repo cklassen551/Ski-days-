@@ -22,9 +22,10 @@ Static PWA on GitHub Pages (served from `main`). No build step, no package.json,
   is stale > 48 h (`STALE_LIMIT_H`), but only in the daily `ALARM_HOUR` (8 am Mountain) run, so one email a day; the save step still runs. Writes the file only when hills or the
   set of error keys change (`same_content()`), so timestamps alone don't create commits.
 - `garmin-sync.yml` - twice daily, needs repo secrets.
-- `pow-alerts.yml` - hourly ~5 am-noon Mountain; `scripts/pow_alerts.py` reads `snow-report.json` and sends Web Push
-  (pywebpush) using the `PUSH_CONFIG` secret that the app generates (Settings → Pow alerts). Writes `alerts/status.json`
-  and `alerts/sent.json` (hashed keys only). The service worker shows the notification (`push` event in `sw.js`).
+- Pow alerts are NOT a GitHub workflow: `worker/alerts.js` is a Cloudflare Worker (`skidays-alerts` on
+  goflywx.workers.dev, KV `skidays-alerts-subs`, VAPID key as Worker secret, cron `7 11-18 * * *`). The app subscribes
+  through it (Settings → Pow alerts); it reads `snow-report.json` and sends Web Push. Redeploy through the Cloudflare
+  API after editing the file. The service worker shows the notification (`push` event in `sw.js`).
 - `check.yml` - pytest, SHELL check, Playwright smoke test. Ignores data-only commits.
 - Both bots commit straight to `main`; expect to rebase on frequent "Update hill snow reports" commits.
 
