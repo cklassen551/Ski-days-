@@ -1,11 +1,23 @@
 // Ski Days offline worker: the app opens with no signal and shows the last snow and weather it saw.
-const CACHE = 'skidays-v2';
+const CACHE = 'skidays-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'images/hero.jpg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const fresh = async req => {   // network first, so updates and new snow reports show at once; the saved copy when offline
-  try { const r = await fetch(req); if (r && (r.ok || r.type === 'opaque') && req.method === 'GET') { const c = await caches.open(CACHE); c.put(req, r.clone()); } return r; }
+  try {
+    const r = await fetch(req);
+    if (r && (r.ok || r.type === 'opaque') && req.method === 'GET') {
+      // one saved copy per address: drop cache-busting ?t= so the cache doesn't grow on every open
+      const u = new URL(req.url); if (u.origin === location.origin) u.search = '';
+      const c = await caches.open(CACHE); await c.put(u.href, r.clone()); trim(c);
+    }
+    return r;
+  }
   catch (e) { const hit = await caches.match(req, {ignoreSearch: true}); if (hit) return hit; if (req.mode === 'navigate') return caches.match('index.html'); throw e; }
+};
+const trim = async c => {   // keep the app shell plus the most recent 80 saved responses
+  const keys = await c.keys(), extra = keys.filter(k => !SHELL.some(f => k.url.endsWith('/' + f.replace('./', ''))));
+  for (const k of extra.slice(0, Math.max(0, extra.length - 80))) await c.delete(k);
 };
 const saved = async req => {   // pictures, icons and fonts: the saved copy first
   const hit = await caches.match(req); if (hit) return hit;

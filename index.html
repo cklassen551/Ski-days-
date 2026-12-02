@@ -712,6 +712,7 @@ function save(){
 }
 function normalize(){
   state.days = state.days || []; state.tallies = state.tallies || []; state.customHills = state.customHills || [];
+  state.customHills.forEach(h => { if (h && h.url && !/^https?:\/\/[^\s"'<>`]+$/i.test(h.url)) delete h.url; });
   state.gear = state.gear || []; state.passes = state.passes || {}; state.goals = state.goals || {}; state.celebrated = state.celebrated || {};
   state.settings = Object.assign({home:"louise", town:"calgary", ticket:0}, state.settings || {});
   state.days.forEach(d => { d.buddies = d.buddies || []; });
@@ -859,7 +860,7 @@ function renderToday(){
     el.innerHTML = `<div class="signTag"><span class="sym green"></span>Today · ticket punched</div>
       <div class="hill display">${esc(h.name)}${pow?'<span class="powBadge">POW DAY</span>':""}</div>
       ${condPills(day.cond)}
-      <p class="small row" style="margin:10px 0 0;justify-content:flex-start;gap:8px 16px;flex-wrap:wrap">${camLink(h)}${trailLink(h)}${h.url?`<a href="${h.url}" target="_blank" rel="noopener" style="flex:0 0 auto">Official hill report ↗</a>`:""}</p>`;
+      <p class="small row" style="margin:10px 0 0;justify-content:flex-start;gap:8px 16px;flex-wrap:wrap">${camLink(h)}${trailLink(h)}${h.url?`<a href="${esc(h.url)}" target="_blank" rel="noopener" style="flex:0 0 auto">Official hill report ↗</a>`:""}</p>`;
   } else {
     el.innerHTML = `<div class="signTag"><span class="sym green"></span>Today</div>
       <div class="hill display">Lifts are spinning</div>
@@ -1483,7 +1484,7 @@ function renderReport(){
         ${r.week && r.week.length?`<div class="week">${r.week.map((w,k) => `<div><b>${w.s>=1?Math.round(w.s):""}</b><i style="height:${Math.max(2, w.s/wkMax*44)}px"></i><span>${k===0?"Today":parseYmd(w.date).toLocaleDateString("en-CA",{weekday:"short"})}</span></div>`).join("")}</div>`:""}
         <div class="row small" style="margin-top:10px;gap:8px 12px;flex-wrap:wrap">
           ${camLink(h)}${trailLink(h)}
-          ${h.url?`<a href="${h.url}" target="_blank" rel="noopener" style="flex:0 0 auto">Official report ↗</a>`:""}
+          ${h.url?`<a href="${esc(h.url)}" target="_blank" rel="noopener" style="flex:0 0 auto">Official report ↗</a>`:""}
           <span></span>
           <button class="logHere" data-id="${r.id}" style="flex:0 0 auto;padding:6px 10px">🎟️ Ski here today</button>
         </div>
@@ -1512,9 +1513,9 @@ const TRAILMAPS = {
   nakiska: "https://www.onthesnow.com/alberta/nakiska-ski-area/trailmap"
 };
 const trailURL = h => TRAILMAPS[h.id] || `https://www.google.com/search?q=${encodeURIComponent(h.name + " ski resort trail map")}`;
-const trailLink = (h, style = "") => `<a href="${trailURL(h)}" target="_blank" rel="noopener" style="flex:0 0 auto;${style}">🗺️ Trail map ↗</a>`;
+const trailLink = (h, style = "") => `<a href="${esc(trailURL(h))}" target="_blank" rel="noopener" style="flex:0 0 auto;${style}">🗺️ Trail map ↗</a>`;
 const camURL = h => CAMS[h.id] || `https://www.google.com/search?q=${encodeURIComponent(h.name + " ski resort webcam")}`;
-const camLink = (h, style = "") => `<a href="${camURL(h)}" target="_blank" rel="noopener" style="flex:0 0 auto;${style}">📷 Webcams ↗</a>`;
+const camLink = (h, style = "") => `<a href="${esc(camURL(h))}" target="_blank" rel="noopener" style="flex:0 0 auto;${style}">📷 Webcams ↗</a>`;
 
 
 // ---------- Official hill reports (snow-report.json, updated hourly by GitHub) ----------
@@ -1619,7 +1620,7 @@ function renderHome(){
     ${avyHTML(h)}
     <div class="row small" style="margin-top:10px;flex-wrap:wrap;gap:8px 12px">
       ${camLink(h)}${trailLink(h)}
-      ${h.url ? `<a href="${h.url}" target="_blank" rel="noopener" style="flex:0 0 auto">Official report ↗</a>` : "<span></span>"}
+      ${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener" style="flex:0 0 auto">Official report ↗</a>` : "<span></span>"}
     </div>
     <div class="row small" style="margin-top:8px;justify-content:flex-start;gap:14px;flex-wrap:wrap">
       ${roadLinks(h)}
@@ -1690,7 +1691,7 @@ function avyHTML(h){
   if (h.region === "japan") return "";
   const link = h.region === "rockies" ? "https://avalanche.ca/map" : "https://avalanche.org/";
   const a = avyFor(h);
-  if (!a) return `<div class="mute small" style="margin-top:8px">⚠️ Avalanche danger: <a href="${link}" target="_blank" rel="noopener">check the forecast ↗</a></div>`;
+  if (!a) return `<div class="mute small" style="margin-top:8px">⚠️ Avalanche danger: <a href="${esc(link)}" target="_blank" rel="noopener">check the forecast ↗</a></div>`;
   const val = v => { const k = (typeof v === "string" ? v : (v && (v.value || v.rating && v.rating.value)) || "").toLowerCase(); return k; };
   const chip = (lab, v) => { const k = val(v); if (!AVY_NUM[k]) return `<span style="background:#cfd8e3">${lab}: no rating</span>`;
     return `<span style="background:${AVY_COL[k]};${k==="extreme"?"color:#fff":""}">${lab}: ${AVY_NUM[k]} ${k[0].toUpperCase()+k.slice(1)}</span>`; };
@@ -1756,14 +1757,14 @@ function forumLinks(h, c){
     ["TripAdvisor forums", g("site:tripadvisor.com ShowTopic")]
   ];
   if (h.region === "japan") links.push(["Japan Guide forum", g("site:japan-guide.com forum")]);
-  return links.map(([n, u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join("");
+  return links.map(([n, u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener">${n} ↗</a>`).join("");
 }
 function recsHTML(h, c){
   const q = recQuery(h, c), r = recCache[q];
   const list = !r ? `<div class="mute small">Searching Reddit…</div>`
     : r === "fail" ? `<div class="mute small">Couldn't load Reddit right now. Use the links below.</div>`
     : !r.length ? `<div class="mute small">No Reddit threads found. Try the forum links.</div>`
-    : r.map(t => `<a class="recRow" href="https://www.reddit.com${t.permalink}" target="_blank" rel="noopener">
+    : r.map(t => `<a class="recRow" href="https://www.reddit.com${esc(t.permalink)}" target="_blank" rel="noopener">
         <b>${esc(t.title)}</b><span class="mute small">r/${esc(t.subreddit)} · ▲ ${t.score.toLocaleString()} · 💬 ${t.num_comments.toLocaleString()}${t.created ? ` · ${new Date(t.created * 1000).getFullYear()}` : ""}</span></a>`).join("");
   return `<div class="recCard"><div class="signTag" style="margin-bottom:6px">💬 What people recommend</div>${list}
     <div class="chips" style="margin-top:8px">${forumLinks(h, c)}</div></div>`;
@@ -1953,7 +1954,7 @@ $("tsCopy").onclick = async () => {
 let importTrip = null;
 function cleanShared(o){
   const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "", ymd = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
-  const url = v => typeof v === "string" && /^https?:\/\//i.test(v) ? v.slice(0, 500) : "";
+  const url = v => typeof v === "string" && /^https?:\/\/[^\s"'<>`]+$/i.test(v.trim()) ? v.trim().slice(0, 500) : "";
   const list = l => (Array.isArray(l) ? l : []).slice(0, 100).filter(i => i && typeof i.name === "string" && i.name.trim())
     .map(i => ({name: str(i.name, 200), url: url(i.url), price: Math.max(0, Math.min(1e6, +i.price || 0)), note: str(i.note, 500), done: false}));
   const start = ymd(o.start); if (!o || !start) throw new Error("That trip link is incomplete");
@@ -3737,8 +3738,9 @@ function renderHomeHelp(){
 }
 
 // ---------- Version tracker ----------
-const APP_VERSION = "2026-11-27d";
+const APP_VERSION = "2026-12-02a";
 const CHANGELOG = [
+  ["2026-12-02a", "Security fixes", ["Fixed a hole where a booby-trapped shared trip link could run code in the app", "The offline cache no longer grows every time the app opens"]],
   ["2026-11-27d", "Garmin auto-sync", ["Garmin blocks web apps, so a GitHub job now fetches your Garmin ski days twice a day", "Days are stored locked with your passphrase; Ski Days unlocks and adds them when you open it", "Set up in Settings → Garmin → Auto-sync"]],
   ["2026-11-27c", "Garmin ski days", ["Import ski days from your Garmin watch: runs, vertical, distance, top speed, time and a sketch of your track", "Works with the Export Original file from Garmin Connect (zip is fine) or a GPX file; picks the hill from your GPS", "New ⌚ Tracked with Garmin season totals on the Stats tab", "Experimental direct sync with a Garmin Personal API key (Settings → Garmin)"]],
   ["2026-11-27b", "Share trips", ["Share a trip's dates, hotels, restaurants and ideas with a link", "Friends with Ski Days tap the link (or use 📥 Import) to add the trip", "Share it back and forth: new ideas merge in, nothing gets removed"]],
