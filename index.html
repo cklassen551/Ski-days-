@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1d33">
 <title>Ski Days</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.open-meteo.com https://archive-api.open-meteo.com https://avcan-services-api.prod.avalanche.ca https://www.reddit.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -467,6 +469,7 @@ button.primary{background:#d9603a;border-color:#d9603a;box-shadow:none}
   <h2 id="dayModalTitle" class="display">Ski day</h2>
   <label>Date</label><input type="date" id="fDate">
   <label>Hill</label><select id="fHill"></select>
+  <div id="fAlso" class="chips" style="margin-top:6px"></div>
   <label>How was it?</label><div class="stars" id="fStars"></div>
   <label>💥 Did I crash?</label>
   <div class="tabs" id="fCrashYN" style="margin-top:0"><button data-c="">Not saying</button><button data-c="no">No 🛡️</button><button data-c="yes">Yes 💥</button></div>
@@ -526,6 +529,23 @@ button.primary{background:#d9603a;border-color:#d9603a;box-shadow:none}
   <button id="sInstall" class="primary" style="display:none;width:100%;margin-bottom:8px">📲 Install Ski Days</button>
   <button id="sShare" style="width:100%;margin-bottom:8px">📤 Share Ski Days with friends</button>
   <div class="row"><input id="sSiri" readonly><button id="sSiriCopy" style="flex:0 0 auto">Copy</button></div>
+  <h2 class="display">🔔 Pow alerts</h2>
+  <p class="mute small">Get a notification on your phone when a hill you pick reports a big dump, even with the app closed. The GitHub bot checks the hills' own reports every hour from about 5 to noon.</p>
+  <div id="paHills"></div>
+  <label>Alert me at</label>
+  <select id="paMin"><option value="5">5 cm or more</option><option value="10">10 cm or more</option><option value="15">15 cm or more</option><option value="20">20 cm or more</option><option value="30">30 cm or more</option></select>
+  <button id="paOn" class="primary" style="width:100%;margin-top:10px">🔔 Turn on pow alerts</button>
+  <div id="paSetup" style="display:none;margin-top:10px">
+    <ol class="small" style="padding-left:18px;line-height:1.5">
+      <li>Tap <b>Copy setup code</b>. Keep it private: it lets whoever has it send notifications to this phone.</li>
+      <li>Open <a href="https://github.com/klassen580/Ski-days-/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub → New secret</a>, name it <code>PUSH_CONFIG</code>, paste the code and save. (Already have it? Open it and paste over it.)</li>
+      <li>To test: GitHub → <b>Actions</b> → <b>Pow alerts</b> → <b>Run workflow</b>. A test alert should arrive within a minute.</li>
+    </ol>
+    <textarea id="paCode" readonly style="width:100%;min-height:70px;font-size:11px"></textarea>
+    <button id="paCopy" style="width:100%;margin-top:6px">📋 Copy setup code</button>
+    <p class="mute small">Changed the hills or the amount? Tap Turn on again and update the secret with the new code.</p>
+  </div>
+  <div id="paStatus" class="mute small" style="margin-top:8px"></div>
   <h2 class="display">⌚ Garmin</h2>
   <p class="mute small">Bring in runs, vertical, distance, top speed and your track from your Garmin watch. On the Garmin Connect website open a ski activity, tap the ⚙️ gear icon, then <b>Export Original</b>. Pick the downloaded file (the .zip is fine) here.</p>
   <button id="gImport" class="primary" style="width:100%">📂 Import Garmin file</button>
@@ -536,7 +556,9 @@ button.primary{background:#d9603a;border-color:#d9603a;box-shadow:none}
       <li>Type that same passphrase here and tap Save. GitHub checks Garmin twice a day, and Ski Days picks up new ski days when you open it.</li>
     </ol>
     <p class="mute small">Your days are stored locked with the passphrase, so only your phone can read them. The passphrase stays on this phone and isn't put in backups.</p>
+    <p class="small" style="color:var(--warn)">Use a long passphrase (4 or more random words). The locked files are public, and changing the passphrase later doesn't erase old copies from GitHub's history.</p>
     <input id="gPass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Garmin passphrase">
+    <div id="gPassMeter" class="small" style="margin-top:4px"></div>
     <div class="row" style="margin-top:8px"><button id="gPassSave">Save</button><button id="gPassDel" class="danger">Forget</button></div>
     <button id="gSync" class="primary" style="width:100%;margin-top:8px">🔄 Check for new Garmin days</button>
   </details>
@@ -720,6 +742,8 @@ function normalize(){
 }
 normalize();
 const hills = () => BUILTIN_HILLS.concat(state.customHills);
+const dayHills = d => [d.hill].concat(d.also || []);   // main hill first, then any others skied that day
+const dayHillNames = d => dayHills(d).map(id => hillById(id).name).join(" + ");
 const hillById = id => id === "any" ? {id, name:"Various hills"} : (hills().find(h => h.id === id) || {id, name:id, lat:0, lon:0});
 
 // ---------- Date helpers ----------
@@ -882,7 +906,7 @@ function render(){
   const days = state.days.filter(d => seasonOf(d.date) === currentSeason).sort((a,b) => b.date.localeCompare(a.date));
   const pow = days.filter(d => d.cond && (d.cond.snow24 >= 10 || d.cond.snow48 >= 20)).length;
   const fresh = days.reduce((a,d) => a + (d.cond ? d.cond.snow24 : 0), 0);
-  const byHill = {}; days.forEach(d => byHill[d.hill] = (byHill[d.hill]||0) + 1);
+  const byHill = {}; days.forEach(d => dayHills(d).forEach(h => byHill[h] = (byHill[h]||0) + 1));
   const tal = (state.tallies||[]).filter(t => t.season === currentSeason);
   const talN = tal.reduce((a,t) => a + t.count, 0);
   tal.forEach(t => byHill[t.hill] = (byHill[t.hill]||0) + t.count);
@@ -907,7 +931,7 @@ function render(){
     return `<div class="ticket day" data-id="${d.id}">
       <div class="stub"><div class="mo">${dt.toLocaleDateString("en-CA",{month:"short"})}</div><b class="display">${dt.getDate()}</b><div class="wd">${dt.toLocaleDateString("en-CA",{weekday:"short"})}</div></div>
       <div class="tbody"><div class="admit">Day ${total - i} · Admit one</div>
-        <div class="name display">${esc(hillById(d.hill).name)}${pow ? (isBluebird(d.cond) ? '<span class="powBadge" style="background:#ffd166">☀️ BLUEBIRD POW</span>' : '<span class="powBadge">POW</span>') : ""}${d.rating?`<span class="flakes">${"❄".repeat(d.rating)}</span>`:""}</div>
+        <div class="name display">${esc(dayHillNames(d))}${pow ? (isBluebird(d.cond) ? '<span class="powBadge" style="background:#ffd166">☀️ BLUEBIRD POW</span>' : '<span class="powBadge">POW</span>') : ""}${d.rating?`<span class="flakes">${"❄".repeat(d.rating)}</span>`:""}</div>
         ${ticketPills(d)}
         ${d.buddies && d.buddies.length?`<div class="buddyLine">👥 with ${esc(d.buddies.join(", "))}</div>`:""}
         ${crashLine(d)}
@@ -939,11 +963,22 @@ function hillOptions(sel){
 }
 function renderStars(){ $("fStars").innerHTML = [1,2,3,4,5].map(i => `<button class="${i<=editRating?"on":""}" data-i="${i}" aria-label="${i} of 5">❄</button>`).join("");
   $("fStars").querySelectorAll("button").forEach(b => b.onclick = () => { editRating = +b.dataset.i === editRating ? 0 : +b.dataset.i; renderStars(); }); }
+let editAlso = [];
+function renderAlso(){
+  const main = $("fHill").value; editAlso = editAlso.filter(id => id !== main);
+  $("fAlso").innerHTML = editAlso.map((id, i) => `<button class="chip" type="button" data-also="${i}">➕ ${esc(hillById(id).name)} ✕</button>`).join("")
+    + `<select id="fAlsoAdd" style="width:auto;flex:0 0 auto;padding:6px 10px;font-size:14px"><option value="">${editAlso.length ? "+ another hill" : "+ Skied another hill too?"}</option>${hillOptions("")}</select>`;
+  $("fAlso").querySelectorAll("[data-also]").forEach(b => b.onclick = () => { editAlso.splice(+b.dataset.also, 1); renderAlso(); });
+  $("fAlsoAdd").value = "";
+  $("fAlsoAdd").onchange = e => { const v = e.target.value; if (v && v !== $("fHill").value && !editAlso.includes(v) && editAlso.length < 5) editAlso.push(v); renderAlso(); };
+}
+$("fHill").addEventListener("change", renderAlso);
 function openDay(day){
   editing = day;
   $("dayModalTitle").textContent = day ? "Edit ski day" : "Add a ski day";
   $("fDate").value = day ? day.date : todayStr();
   $("fHill").innerHTML = hillOptions(day ? day.hill : homeHill());
+  editAlso = day && day.also ? day.also.slice() : []; renderAlso();
   $("fNotes").value = day ? day.notes : "";
   editRating = day ? day.rating : 0; renderStars();
   $("fCond").innerHTML = day ? condPills(day.cond) + trackPills(day.track) : "";
@@ -962,7 +997,7 @@ $("fSave").onclick = async () => {
   const date = $("fDate").value, hill = $("fHill").value;
   if (!date) return toast("Pick a date");
   const clash = state.days.find(d => d.date === date && d !== editing);
-  if (clash) return toast("You already have a day logged on that date");
+  if (clash) return toast(`That date is already logged at ${hillById(clash.hill).name}. Open it and use "+ Skied another hill too?" instead`);
   const before = editing ? JSON.parse(JSON.stringify(editing)) : null;
   let day = editing, needFetch = false;
   if (!day){ day = {id: Date.now().toString(36), track:null, cond:null, created:new Date().toISOString()}; state.days.push(day); needFetch = true; }
@@ -972,6 +1007,7 @@ $("fSave").onclick = async () => {
   const gear = $("fGear").value || null; if (gear) state.settings.lastGear = gear;
   const num = id => { const v = parseFloat($(id).value); return v > 0 ? v : 0; };
   const costs = {gas: num("cGas"), food: num("cFood"), lodging: num("cLodge"), other: num("cOther")};
+  day.also = editAlso.filter(id => id !== hill); if (!day.also.length) delete day.also;
   Object.assign(day, {date, hill, rating: editRating, notes: $("fNotes").value.trim(), buddies, gear, costs, crash: crashValue()});
   const added = [];
   for (const [i, pic] of editPics.entries()){
@@ -1118,7 +1154,7 @@ function renderCustomHills(){
   $("chList").querySelectorAll("[data-chedit]").forEach(b => b.onclick = () => fillHillForm(state.customHills.find(h => h.id === b.dataset.chedit)));
   $("chList").querySelectorAll("[data-chdel]").forEach(b => b.onclick = () => {
     const id = b.dataset.chdel, h = hillById(id);
-    const used = state.days.some(d => d.hill === id) || state.tallies.some(t => t.hill === id) || state.trips.some(t => t.hill === id);
+    const used = state.days.some(d => dayHills(d).includes(id)) || state.tallies.some(t => t.hill === id) || state.trips.some(t => t.hill === id);
     if (used) return toast(`${h.name} is used by logged days, totals or trips, so it can't be removed`);
     if (state.settings.home === id || $("sHome").value === id) return toast("Pick a different home hill first");
     confirmBox(`Remove ${h.name}?`, () => {
@@ -1160,7 +1196,47 @@ $("chSave").onclick = () => {
   fillHillForm(null); $("sHome").innerHTML = hillOptions($("sHome").value); renderCustomHills(); render();
   if (report) report.at = 0; loadReport(false);   // pull snow data for the new hill
 };
+// ---------- Pow alerts: push notifications sent by the GitHub job (scripts/pow_alerts.py) ----------
+const paStore = { get(){ try { return JSON.parse(localStorage.getItem("skidays.alerts")) || {}; } catch(e){ return {}; } },
+  set(o){ try { localStorage.setItem("skidays.alerts", JSON.stringify(o)); } catch(e){} } };
+const b64urlBytes = buf => { let x = ""; new Uint8Array(buf).forEach(b => x += String.fromCharCode(b)); return btoa(x).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+function renderAlertSettings(){
+  const box = $("paHills"); if (!box) return;
+  const pa = paStore.get(), cur = pa.hills || [homeHill()];
+  const ids = Object.keys((official && official.hills) || {}).filter(id => hills().some(h => h.id === id));
+  box.innerHTML = ids.length ? `<label>Hills to watch</label>` + ids.map(id => `<label class="tsOpt"><input type="checkbox" value="${esc(id)}" ${cur.includes(id) ? "checked" : ""}> ${esc(hillById(id).name)}</label>`).join("")
+    : `<div class="mute small">Hill list is still loading. Close and reopen Settings in a moment.</div>`;
+  $("paMin").value = String(pa.min || 10);
+  $("paOn").textContent = pa.on ? "🔔 Update pow alerts" : "🔔 Turn on pow alerts";
+  fetch("alerts/status.json?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(st => {
+    if (st && st.message) $("paStatus").innerHTML = `${st.ok ? "✅" : "⚠️"} ${esc(st.message)}`;
+  }).catch(() => {});
+}
+function paMsg(m){ $("paStatus").innerHTML = esc(m); toast(m.length < 90 ? m : "Pow alerts couldn't be turned on"); }
+$("paOn").onclick = async () => {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window))
+    return paMsg(PLATFORM === "ios" && !isInstalled() ? "On iPhone, alerts only work in the home-screen app. Add Ski Days to your home screen, open it from there, and try again." : "This browser can't receive push alerts.");
+  const sel = [...$("paHills").querySelectorAll("input:checked")].map(i => i.value);
+  if (!sel.length) return toast("Pick at least one hill to watch");
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted") return paMsg("Notifications are blocked. Allow them for Ski Days in your phone's settings, then try again.");
+    const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error("The app's offline helper isn't running yet. Reload and try again.")), 8000))]);
+    const old = await reg.pushManager.getSubscription(); if (old) await old.unsubscribe().catch(() => {});
+    const kp = await crypto.subtle.generateKey({name: "ECDSA", namedCurve: "P-256"}, true, ["sign", "verify"]);
+    const pub = await crypto.subtle.exportKey("raw", kp.publicKey), jwk = await crypto.subtle.exportKey("jwk", kp.privateKey);
+    const sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: new Uint8Array(pub)});
+    const min = +$("paMin").value || 10, names = {}; sel.forEach(id => names[id] = hillById(id).name);
+    const code = b64urlBytes(new TextEncoder().encode(JSON.stringify({sub: sub.toJSON(), d: jwk.d, x: jwk.x, y: jwk.y, hills: sel, min, names})));
+    paStore.set({on: true, hills: sel, min, at: Date.now()});
+    $("paCode").value = code; $("paSetup").style.display = ""; $("paOn").textContent = "🔔 Update pow alerts";
+    $("paStatus").textContent = "Almost done: copy the setup code into GitHub (steps above).";
+    $("paSetup").scrollIntoView({behavior: "smooth", block: "start"});
+  } catch(e){ paMsg("Couldn't turn on alerts: " + (e.message || e)); }
+};
+$("paCopy").onclick = async () => { try { await navigator.clipboard.writeText($("paCode").value); toast("Setup code copied. Paste it into the PUSH_CONFIG secret"); } catch(e){ $("paCode").select(); toast("Select all and copy the code"); } };
 function openSettings(){
+  renderAlertSettings();
   $("sHome").innerHTML = hillOptions(homeHill());
   $("sLoc").checked = !!state.settings.useLoc;
   $("sTown").innerHTML = TOWNS.map(t => `<option value="${t.id}" ${t.id===state.settings.town?"selected":""}>${t.name}</option>`).join("");
@@ -1287,6 +1363,7 @@ function sanitizeBackup(data){
     const c = obj(d.cond) ? d.cond : null, t = obj(d.track) ? d.track : null, cs = obj(d.costs) ? d.costs : {}, cr = obj(d.crash) ? d.crash : null;
     days.push({
       id, date: d.date, hill, rating: Math.round(num(d.rating, 0, 5)), notes: str(d.notes),
+      ...(arr(d.also).length ? {also: [...new Set(arr(d.also).map(sid).filter(x => x && x !== hill))].slice(0, 5)} : {}),
       buddies: [...new Set(arr(d.buddies).map(b => str(b, 80).trim()).filter(Boolean))].slice(0, 50),
       gear: sid(d.gear) || null,
       track: t ? {dist: num(t.dist, 0, 1e4), vert: num(t.vert, 0, 1e6), top: num(t.top, 0, 500), runs: Math.round(num(t.runs, 0, 999)), hrs: num(t.hrs, 0, 48),
@@ -1571,6 +1648,8 @@ const hasHillMeasures = r => r && r.official && (r.official.mid_cm != null || r.
 function sourceLine(r){
   const o = r && r.official;
   if (o) return `<div class="srcLine ok">✅ ${esc(o.source_name && o.source_name !== "OnTheSnow" ? o.source_name : "Official hill report")} · ${fmtDate(o.updated)}${o.closed ? " · not open yet" : o.lifts_total ? ` · ${o.lifts_open}/${o.lifts_total} lifts open` : ""}${o.summit_cm != null ? ` · summit ${o.summit_cm} cm` : ""}${o.stale ? ` <span class="staleNote">· report may be out of date</span>` : ""}</div>`;
+  const raw = official && official.hills && official.hills[r.id];
+  if (raw && raw.stale) return `<div class="srcLine">📡 Forecast model estimate · <span style="color:var(--warn)">⚠️ the hill's own report couldn't be read${raw.stale_since ? ` since ${fmtDate(String(raw.stale_since).slice(0, 10))}` : ""}</span></div>`;
   return `<div class="srcLine">📡 Forecast model estimate${regionOf(hillById(r.id)) === "rockies" ? " · no hill report today" : ""}</div>`;
 }
 
@@ -1769,17 +1848,24 @@ function recsHTML(h, c){
   return `<div class="recCard"><div class="signTag" style="margin-bottom:6px">💬 What people recommend</div>${list}
     <div class="chips" style="margin-top:8px">${forumLinks(h, c)}</div></div>`;
 }
+const REC_KEY = "skidays.recs";
+function recStore(){ try { return JSON.parse(localStorage.getItem(REC_KEY)) || {}; } catch(e){ return {}; } }
 async function loadRecs(h, c){
   const q = recQuery(h, c);
   if (recCache[q]) return;
+  const saved = recStore()[q];
+  if (saved && Date.now() - saved.at < 7 * 864e5){ recCache[q] = saved.list; if ($("recBox") && LIST_CFG[tripTab] && recQuery(hillById(tripDraft.hill), LIST_CFG[tripTab]) === q) $("recBox").innerHTML = recsHTML(h, c); return; }
   try {
-    const r = await fetch(`https://www.reddit.com/search.json?q=${encodeURIComponent(q)}&sort=relevance&t=all&limit=12&raw_json=1`);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch(`https://www.reddit.com/search.json?q=${encodeURIComponent(q)}&sort=relevance&t=all&limit=12&raw_json=1`, {signal: ctl.signal, credentials: "omit"});
+    clearTimeout(timer);
     if (!r.ok) throw 0;
     const j = await r.json();
     recCache[q] = (j.data && j.data.children || []).map(x => x.data).filter(d => d && !d.over_18 && d.title)
       .sort((a, b) => (b.score + b.num_comments * 2) - (a.score + a.num_comments * 2)).slice(0, 5)
-      .map(d => ({title: d.title, subreddit: d.subreddit, permalink: d.permalink, score: d.score || 0, num_comments: d.num_comments || 0, created: d.created_utc}));
-  } catch(e){ recCache[q] = "fail"; }
+      .map(d => ({title: d.title, subreddit: d.subreddit, permalink: /^\/r\/[\w/%.-]+$/.test(d.permalink || "") ? d.permalink : "/search/?q=" + encodeURIComponent(q), score: d.score || 0, num_comments: d.num_comments || 0, created: d.created_utc}));
+    try { const all = recStore(); all[q] = {at: Date.now(), list: recCache[q]}; const ks = Object.keys(all).sort((a, b) => all[b].at - all[a].at); ks.slice(30).forEach(k => delete all[k]); localStorage.setItem(REC_KEY, JSON.stringify(all)); } catch(e){}
+  } catch(e){ recCache[q] = saved ? saved.list : "fail"; }
   if ($("recBox") && LIST_CFG[tripTab] && recQuery(hillById(tripDraft.hill), LIST_CFG[tripTab]) === q) $("recBox").innerHTML = recsHTML(h, c);
 }
 
@@ -2234,7 +2320,18 @@ async function garminSync(quiet){
 }
 $("gImport").onclick = () => $("gFile").click();
 $("gFile").onchange = async e => { const files = [...e.target.files]; e.target.value = ""; if (files.length) await importGarminFiles(files); };
-$("gPassSave").onclick = () => { const k = $("gPass").value; if (!k) return toast("Type your passphrase first"); gStore.set({...gStore.get(), pass: k, seen: null}); $("gPass").value = ""; $("gPass").placeholder = "Passphrase saved on this phone ✓"; toast("Saved. Checking Garmin…"); garminSync(false); };
+function passStrength(k){
+  const words = k.trim().split(/[\s\-_.]+/).filter(w => w.length >= 3).length;
+  const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9\s]/].filter(r => r.test(k)).length;
+  if (k.length >= 20 && words >= 4) return "strong";
+  if (k.length >= 14 && (words >= 3 || kinds >= 3)) return "ok";
+  return "weak";
+}
+$("gPass").oninput = () => { const k = $("gPass").value, st = k ? passStrength(k) : "";
+  $("gPassMeter").innerHTML = !k ? "" : st === "strong" ? "💪 Strong passphrase" : st === "ok" ? "👍 OK. Four or more random words is better." : "⚠️ Too easy to guess. Your locked Garmin files are public, so anyone can try guesses. Use 4 or more random words, like <i>moose-gondola-pickle-orbit</i>."; };
+$("gPassSave").onclick = () => { const k = $("gPass").value; if (!k) return toast("Type your passphrase first");
+  if (passStrength(k) === "weak" && !$("gPassSave").dataset.warned){ $("gPassSave").dataset.warned = "1"; $("gPass").oninput(); return toast("That passphrase is easy to guess. Tap Save again to use it anyway"); }
+  delete $("gPassSave").dataset.warned; gStore.set({...gStore.get(), pass: k, seen: null}); $("gPass").value = ""; $("gPass").placeholder = "Passphrase saved on this phone ✓"; toast("Saved. Checking Garmin…"); garminSync(false); };
 $("gPassDel").onclick = () => { const g = gStore.get(); delete g.pass; gStore.set(g); $("gPass").placeholder = "Garmin passphrase"; toast("Garmin passphrase removed"); };
 $("gSync").onclick = () => garminSync(false);
 if (gStore.get().pass) $("gPass").placeholder = "Passphrase saved on this phone ✓";
@@ -2348,8 +2445,8 @@ const BADGES = [
   ["epic", "🤩", "Epic", "Rate a day ❄❄❄❄❄", s => s.all.some(d => d.rating === 5)],
   ["hills5", "🦘", "Hill Hopper", "Ski 5 different hills", s => s.hills >= 5],
   ["hills10", "🗺️", "Hill Collector", "Ski 10 different hills", s => s.hills >= 10],
-  ["usa", "🇺🇸", "Border Hopper", "Ski in the USA", s => s.all.some(d => hillById(d.hill).region === "uswest" || ["stowe","jay"].includes(d.hill))],
-  ["japow", "🇯🇵", "Japow", "Ski in Japan", s => s.all.some(d => hillById(d.hill).region === "japan")],
+  ["usa", "🇺🇸", "Border Hopper", "Ski in the USA", s => s.all.some(d => dayHills(d).some(h => hillById(h).region === "uswest" || ["stowe","jay"].includes(h)))],
+  ["japow", "🇯🇵", "Japow", "Ski in Japan", s => s.all.some(d => dayHills(d).some(h => hillById(h).region === "japan"))],
   ["crew", "👯", "The Crew", "Ski with 5 different buddies", s => new Set(s.all.flatMap(d => d.buddies || [])).size >= 5],
   ["yard", "🧦", "Yard Sale", "Log a crash", s => s.all.some(d => d.crash && d.crash.n > 0)],
   ["clean", "🛡️", "Untouchable", "5 crash-free days in a row", s => cleanStreak(s.all) >= 5],
@@ -2361,7 +2458,7 @@ const BADGES = [
 ];
 function badgeStats(){
   const seasons = [...new Set(state.days.map(d => seasonOf(d.date)).concat(state.tallies.map(t => t.season)))];
-  return { all: state.days, hills: new Set(state.days.map(d => d.hill).concat(state.tallies.map(t => t.hill)).filter(h => h !== "any")).size,
+  return { all: state.days, hills: new Set(state.days.flatMap(dayHills).concat(state.tallies.map(t => t.hill)).filter(h => h !== "any")).size,
     best: Math.max(0, ...seasons.map(seasonCount)), total: seasons.reduce((a,s) => a + seasonCount(s), 0) };
 }
 function earnedBadges(){ const st = badgeStats(); return BADGES.filter(b => { try { return b[4](st); } catch(e){ return false; } }).map(b => b[0]); }
@@ -2386,7 +2483,7 @@ function renderBadges(){
 let mapScope = "all";
 const scopeDays = () => mapScope === "all" ? state.days : seasonDays(currentSeason);
 function hillDaysAll(){ const c = {};
-  scopeDays().forEach(d => c[d.hill] = (c[d.hill]||0) + 1);
+  scopeDays().forEach(d => dayHills(d).forEach(h => c[h] = (c[h]||0) + 1));
   state.tallies.filter(t => mapScope === "all" || t.season === currentSeason).forEach(t => { if (t.hill !== "any") c[t.hill] = (c[t.hill]||0) + t.count; });
   return c; }
 // rough travel: group consecutive days (≤1 day apart, hills within 250 km) into trips; long hauls (>1200 km) count as flights
@@ -2646,7 +2743,7 @@ function stampSVG(h, n, first, k){
 function renderPassport(){
   const el = $("passport"); if (!el) return;
   const c = hillDaysAll();
-  const firstDate = {}; scopeDays().slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(d => { if (!firstDate[d.hill]) firstDate[d.hill] = d.date; });
+  const firstDate = {}; scopeDays().slice().sort((a,b) => a.date.localeCompare(b.date)).forEach(d => dayHills(d).forEach(h => { if (!firstDate[h]) firstDate[h] = d.date; }));
   const visited = hills().filter(h => c[h.id]).sort((a,b) => (firstDate[a.id] || "9").localeCompare(firstDate[b.id] || "9"));
   const groups = [["Alberta", h => h.area === "AB"], ["British Columbia", h => h.area === "BC"], ["Western USA", h => regionOf(h) === "uswest"], ["Eastern N. America", h => regionOf(h) === "east"], ["Japan", h => regionOf(h) === "japan"]];
   const bars = groups.map(([name, f]) => { const all = hills().filter(f), got = all.filter(h => c[h.id]).length;
@@ -2995,7 +3092,7 @@ function longestStreak(dates){
 }
 function seasonSummary(season){
   const days = seasonDays(season), tal = seasonTallies(season);
-  const byHill = {}; days.forEach(d => byHill[d.hill] = (byHill[d.hill]||0) + 1); tal.forEach(t => byHill[t.hill] = (byHill[t.hill]||0) + t.count);
+  const byHill = {}; days.forEach(d => dayHills(d).forEach(h => byHill[h] = (byHill[h]||0) + 1)); tal.forEach(t => byHill[t.hill] = (byHill[t.hill]||0) + t.count);
   const fav = Object.entries(byHill).filter(([id]) => id !== "any").sort((a,b) => b[1]-a[1])[0];
   const withC = days.filter(d => d.cond);
   const deep = withC.slice().sort((a,b) => b.cond.snow24 - a.cond.snow24)[0];
@@ -3485,7 +3582,7 @@ function countriesOf(ids){ const c = new Set(); ids.forEach(id => { const h = hi
 function shareStats(){
   const S = seasonSummary(currentSeason), days = seasonDays(currentSeason);
   const crashes = days.filter(d => d.crash).reduce((a, d) => a + d.crash.n, 0), answered = days.some(d => d.crash);
-  const hillIds = [...new Set(days.map(d => d.hill).concat(seasonTallies(currentSeason).map(t => t.hill)))].filter(h => h !== "any");
+  const hillIds = [...new Set(days.flatMap(dayHills).concat(seasonTallies(currentSeason).map(t => t.hill)))].filter(h => h !== "any");
   const price = state.passes[currentSeason], goal = state.goals[currentSeason] || 50;
   const got = new Set(earnedBadges());
   return {S, crashes, answered, hills: hillIds.length, countries: countriesOf(hillIds), goal, price,
@@ -3738,8 +3835,9 @@ function renderHomeHelp(){
 }
 
 // ---------- Version tracker ----------
-const APP_VERSION = "2026-12-02a";
+const APP_VERSION = "2026-12-02b";
 const CHANGELOG = [
+  ["2026-12-02b", "Hardening + pow alerts", ["Real pow-day notifications on your phone, even with the app closed (Settings → Pow alerts)", "Log more than one hill on the same day", "Extra security lock-down: the app can only talk to the weather, avalanche and Reddit services it needs", "Garmin passphrase strength check", "Snow cards say when a hill's own report couldn't be read", "Reddit tips load faster and are remembered for a week"]],
   ["2026-12-02a", "Security fixes", ["Fixed a hole where a booby-trapped shared trip link could run code in the app", "The offline cache no longer grows every time the app opens"]],
   ["2026-11-27d", "Garmin auto-sync", ["Garmin blocks web apps, so a GitHub job now fetches your Garmin ski days twice a day", "Days are stored locked with your passphrase; Ski Days unlocks and adds them when you open it", "Set up in Settings → Garmin → Auto-sync"]],
   ["2026-11-27c", "Garmin ski days", ["Import ski days from your Garmin watch: runs, vertical, distance, top speed, time and a sketch of your track", "Works with the Export Original file from Garmin Connect (zip is fine) or a GPX file; picks the hill from your GPS", "New ⌚ Tracked with Garmin season totals on the Stats tab", "Experimental direct sync with a Garmin Personal API key (Settings → Garmin)"]],

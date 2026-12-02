@@ -39,3 +39,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Page loads without errors
         run: node tests/smoke.js
+      - name: Security and feature checks
+        run: node tests/features.js

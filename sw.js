@@ -1,5 +1,5 @@
 // Ski Days offline worker: the app opens with no signal and shows the last snow and weather it saw.
-const CACHE = 'skidays-v3';
+const CACHE = 'skidays-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'images/hero.jpg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -28,4 +28,17 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (/\.(png|jpe?g|webp|svg|woff2?)$/.test(u.pathname) || u.hostname.endsWith('gstatic.com')) { e.respondWith(saved(req)); return; }
   if (u.origin === location.origin || /open-meteo\.com|avalanche\.ca|fonts\.googleapis\.com/.test(u.hostname)) { e.respondWith(fresh(req)); return; }
+});
+
+// Pow alerts: the GitHub job (scripts/pow_alerts.py) sends {title, body, url}
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = {body: e.data ? e.data.text() : ''}; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Ski Days', {body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'skidays-pow', renotify: true, data: {url: d.url || './'}}));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(ws => {
+    for (const w of ws) if ('focus' in w) return w.focus();
+    return self.clients.openWindow((e.notification.data && e.notification.data.url) || './');
+  }));
 });
