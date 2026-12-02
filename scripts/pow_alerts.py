@@ -56,10 +56,12 @@ def sender(cfg):
     def send(title, body):
         try:
             r = webpush(subscription_info=cfg["sub"], data=json.dumps({"title": title, "body": body, "url": SITE}),
-                        vapid_private_key=pem.name, vapid_claims={"sub": SITE}, ttl=6 * 3600)
+                        vapid_private_key=pem.name, vapid_claims={"sub": "https://klassen580.github.io"}, ttl=6 * 3600)
             return getattr(r, "status_code", 201)
         except WebPushException as e:
             return getattr(e.response, "status_code", 0) if e.response is not None else 0
+        except Exception as e:
+            print("push failed:", type(e).__name__, str(e)[:200]); return 0
     return send
 
 def main(argv, send=None, today=None):
