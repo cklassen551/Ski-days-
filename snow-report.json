@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-03T11:09-07:00",
+ "generated": "2026-12-04T02:40-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 71,
@@ -26,15 +26,17 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
-   "lifts_open": 3,
+   "latest_label": "Thu",
+   "lifts_open": 4,
    "lifts_total": 16,
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 13,
+   "runs_open": 9,
+   "runs_total": 119,
    "source_name": "OnTheSnow",
    "summit_cm": 71,
    "updated": "2026-12-03",
@@ -61,10 +63,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "new24_cm": 0,
    "new48_cm": 10,
    "recent_total_cm": 10,
@@ -93,10 +95,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "new24_cm": 0,
    "new48_cm": 3,
    "recent_total_cm": 18,
@@ -126,10 +128,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "lifts_open": 0,
    "lifts_total": 5,
    "new24_cm": 0,
@@ -160,10 +162,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 15,
@@ -189,7 +191,7 @@
    "season_cm": 70,
    "source_name": "Lake Louise snow report",
    "summit_cm": 36,
-   "updated": "2026-12-03",
+   "updated": "2026-12-04",
    "upper_label": "Back Bowls",
    "url": "https://reports.skilouise.com/"
   },
@@ -214,10 +216,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "lifts_open": 3,
    "lifts_total": 7,
    "mid_cm": 28,
@@ -251,10 +253,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "lifts_open": 3,
    "lifts_total": 6,
    "mid_cm": 38,
@@ -289,10 +291,10 @@
     },
     {
      "cm": 1,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "lifts_open": 3,
    "lifts_total": 7,
    "new24_cm": 1,
@@ -327,10 +329,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "lifts_open": 0,
    "lifts_total": 11,
    "new24_cm": 0,
@@ -361,10 +363,10 @@
     },
     {
      "cm": 5,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "new24_cm": 5,
    "new48_cm": 10,
    "recent_total_cm": 30,
@@ -394,10 +396,10 @@
     },
     {
      "cm": 15,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "lifts_open": 5,
    "lifts_total": 13,
    "mid_cm": 61,
@@ -416,11 +418,10 @@
    "closed": false,
    "lifts_open": 5,
    "lifts_total": 12,
-   "mid_cm": 52,
+   "mid_cm": 51,
    "mid_new7_cm": 28,
-   "new24_cm": 1,
    "new7_cm": 28,
-   "runs_open": 21,
+   "runs_open": 27,
    "runs_total": 140,
    "season_cm": 97,
    "source_name": "Sunshine Village mountain report",
@@ -451,10 +452,10 @@
     },
     {
      "cm": 10,
-     "label": "Today"
+     "label": "Thu"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Thu",
    "lifts_open": 12,
    "lifts_total": 26,
    "new24_cm": 10,
