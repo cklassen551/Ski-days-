@@ -1,8 +1,9 @@
 {
  "errors": {
+  "louise_resort": "resort page not readable; using OnTheSnow",
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-05T12:14-07:00",
+ "generated": "2026-12-05T17:58-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 69,
@@ -26,10 +27,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "lifts_open": 4,
    "lifts_total": 16,
    "new24_cm": 0,
@@ -47,10 +48,6 @@
    "days": [
     {
      "cm": 0,
-     "label": "Mon"
-    },
-    {
-     "cm": 0,
      "label": "Tue"
     },
     {
@@ -64,28 +61,28 @@
     {
      "cm": 10,
      "label": "Fri"
+    },
+    {
+     "cm": 0,
+     "label": "Sat"
     }
    ],
-   "latest_label": "Fri",
+   "latest_label": "Sat",
    "lifts_open": 2,
    "lifts_total": 7,
    "mid_cm": 38,
-   "new24_cm": 10,
+   "new24_cm": 0,
    "new48_cm": 10,
    "recent_total_cm": 20,
    "runs_open": 3,
    "runs_total": 117,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-04",
+   "updated": "2026-12-05",
    "url": "https://www.onthesnow.com/alberta/castle-mountain/skireport"
   },
   "fernie": {
    "closed": true,
    "days": [
-    {
-     "cm": 0,
-     "label": "Mon"
-    },
     {
      "cm": 15,
      "label": "Tue"
@@ -101,14 +98,18 @@
     {
      "cm": 0,
      "label": "Fri"
+    },
+    {
+     "cm": 0,
+     "label": "Sat"
     }
    ],
-   "latest_label": "Fri",
+   "latest_label": "Sat",
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 18,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-04",
+   "updated": "2026-12-05",
    "url": "https://www.onthesnow.com/british-columbia/fernie-alpine/skireport"
   },
   "kickinghorse": {
@@ -133,10 +134,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "lifts_open": 0,
    "lifts_total": 5,
    "new24_cm": 0,
@@ -167,10 +168,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "new24_cm": 0,
    "new48_cm": 2,
    "recent_total_cm": 10,
@@ -179,26 +180,43 @@
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
-   "base_cm": 32,
+   "base_cm": 33,
    "closed": false,
+   "days": [
+    {
+     "cm": 8,
+     "label": "Tue"
+    },
+    {
+     "cm": 2,
+     "label": "Wed"
+    },
+    {
+     "cm": 0,
+     "label": "Thu"
+    },
+    {
+     "cm": 0,
+     "label": "Fri"
+    },
+    {
+     "cm": 0,
+     "label": "Sat"
+    }
+   ],
+   "latest_label": "Sat",
    "lifts_open": 7,
    "lifts_total": 13,
-   "mid_cm": 27,
-   "mid_new24_cm": 0,
-   "mid_new7_cm": 11,
-   "mid_overnight_cm": 0,
-   "mid_season_cm": 60,
+   "mid_cm": 28,
    "new24_cm": 0,
-   "new7_cm": 13,
-   "overnight_cm": 0,
+   "new48_cm": 0,
+   "recent_total_cm": 10,
    "runs_open": 11,
    "runs_total": 171,
-   "season_cm": 72,
-   "source_name": "Lake Louise snow report",
+   "source_name": "OnTheSnow",
    "summit_cm": 33,
    "updated": "2026-12-05",
-   "upper_label": "Back Bowls",
-   "url": "https://reports.skilouise.com/"
+   "url": "https://www.onthesnow.com/alberta/lake-louise/skireport"
   },
   "marmot": {
    "base_cm": 28,
@@ -222,17 +240,17 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "lifts_open": 3,
    "lifts_total": 7,
    "mid_cm": 28,
    "new24_cm": 0,
    "new48_cm": 0,
    "recent_total_cm": 8,
-   "runs_open": 2,
+   "runs_open": 5,
    "runs_total": 91,
    "source_name": "OnTheSnow",
    "summit_cm": 28,
@@ -261,10 +279,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "lifts_open": 3,
    "lifts_total": 6,
    "mid_cm": 38,
@@ -299,10 +317,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "lifts_open": 3,
    "lifts_total": 7,
    "new24_cm": 0,
@@ -337,10 +355,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "lifts_open": 7,
    "lifts_total": 11,
    "new24_cm": 0,
@@ -374,10 +392,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "new24_cm": 0,
    "new48_cm": 2,
    "recent_total_cm": 28,
@@ -407,10 +425,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "lifts_open": 8,
    "lifts_total": 13,
    "mid_cm": 56,
@@ -427,7 +445,7 @@
   "sunshine": {
    "base_cm": 56,
    "closed": false,
-   "lifts_open": 5,
+   "lifts_open": 6,
    "lifts_total": 12,
    "mid_cm": 48,
    "mid_new7_cm": 17,
@@ -463,10 +481,10 @@
     },
     {
      "cm": 0,
-     "label": "Today"
+     "label": "Sat"
     }
    ],
-   "latest_label": "Today",
+   "latest_label": "Sat",
    "lifts_open": 12,
    "lifts_total": 26,
    "new24_cm": 0,
