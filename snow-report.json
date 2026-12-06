@@ -1,9 +1,8 @@
 {
  "errors": {
-  "louise_resort": "resort page not readable; using OnTheSnow",
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-05T17:58-07:00",
+ "generated": "2026-12-06T01:51-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 69,
@@ -180,43 +179,26 @@
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
-   "base_cm": 33,
+   "base_cm": 32,
    "closed": false,
-   "days": [
-    {
-     "cm": 8,
-     "label": "Tue"
-    },
-    {
-     "cm": 2,
-     "label": "Wed"
-    },
-    {
-     "cm": 0,
-     "label": "Thu"
-    },
-    {
-     "cm": 0,
-     "label": "Fri"
-    },
-    {
-     "cm": 0,
-     "label": "Sat"
-    }
-   ],
-   "latest_label": "Sat",
    "lifts_open": 7,
    "lifts_total": 13,
-   "mid_cm": 28,
+   "mid_cm": 27,
+   "mid_new24_cm": 0,
+   "mid_new7_cm": 11,
+   "mid_overnight_cm": 0,
+   "mid_season_cm": 60,
    "new24_cm": 0,
-   "new48_cm": 0,
-   "recent_total_cm": 10,
+   "new7_cm": 13,
+   "overnight_cm": 0,
    "runs_open": 11,
    "runs_total": 171,
-   "source_name": "OnTheSnow",
+   "season_cm": 72,
+   "source_name": "Lake Louise snow report",
    "summit_cm": 33,
-   "updated": "2026-12-05",
-   "url": "https://www.onthesnow.com/alberta/lake-louise/skireport"
+   "updated": "2026-12-06",
+   "upper_label": "Back Bowls",
+   "url": "https://reports.skilouise.com/"
   },
   "marmot": {
    "base_cm": 28,
