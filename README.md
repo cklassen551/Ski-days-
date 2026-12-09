@@ -1,5 +1,9 @@
 # Ski Days
 
+**👉 Open the app: https://klassen580.github.io/Ski-days-/**
+
+(This page is the app's code. To use Ski Days, tap the link above.)
+
 A small installable web app (PWA) for logging ski days, tracking a season and checking the snow at
 hills in the Canadian Rockies and BC. It is a single static page served by GitHub Pages; there is no
 build step and no server.
