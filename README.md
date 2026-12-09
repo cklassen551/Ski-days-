@@ -1,6 +1,6 @@
 # Ski Days
 
-**👉 Open the app: https://klassen580.github.io/Ski-days-/**
+**👉 Open the app: https://cklassen551.github.io/Ski-days-/**
 
 (This page is the app's code. To use Ski Days, tap the link above.)
 
