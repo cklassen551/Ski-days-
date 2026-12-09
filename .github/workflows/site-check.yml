@@ -1,0 +1,9 @@
+name: Site check
+on: [push, workflow_dispatch]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://klassen580.github.io/Ski-days-/ https://klassen580.github.io/Ski-days- https://skidays.goflywx.workers.dev/ https://klassen580.github.io/; do
+            echo "== $u"; curl -sS -o /tmp/b -D - -A "Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile" "$u" | grep -iE "^HTTP|^location"; grep -o "<title>[^<]*" /tmp/b | head -1; done
