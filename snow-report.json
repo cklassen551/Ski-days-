@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-10T11:43-07:00",
+ "generated": "2026-12-10T13:42-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 81,
@@ -399,14 +399,14 @@
   "sunshine": {
    "base_cm": 84,
    "closed": false,
-   "lifts_open": 6,
+   "lifts_open": 7,
    "lifts_total": 12,
    "mid_cm": 65,
    "mid_new7_cm": 25,
    "new24_cm": 4,
    "new7_cm": 25,
    "overnight_cm": 3,
-   "runs_open": 43,
+   "runs_open": 47,
    "runs_total": 140,
    "season_cm": 122,
    "source_name": "Sunshine Village mountain report",
@@ -436,17 +436,17 @@
      "label": "Wed"
     },
     {
-     "cm": 15,
+     "cm": 13,
      "label": "Today"
     }
    ],
    "latest_label": "Today",
-   "lifts_open": 12,
+   "lifts_open": 9,
    "lifts_total": 26,
-   "new24_cm": 15,
-   "new48_cm": 16,
+   "new24_cm": 13,
+   "new48_cm": 14,
    "recent_total_cm": 28,
-   "runs_open": 81,
+   "runs_open": 78,
    "runs_total": 295,
    "source_name": "OnTheSnow",
    "summit_cm": 119,
