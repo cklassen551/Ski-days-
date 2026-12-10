@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-10T09:54-07:00",
+ "generated": "2026-12-10T11:43-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 81,
@@ -416,13 +416,9 @@
    "url": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions"
   },
   "whistler": {
-   "base_cm": 112,
+   "base_cm": 119,
    "closed": false,
    "days": [
-    {
-     "cm": 0,
-     "label": "Sat"
-    },
     {
      "cm": 0,
      "label": "Sun"
@@ -438,19 +434,23 @@
     {
      "cm": 1,
      "label": "Wed"
+    },
+    {
+     "cm": 15,
+     "label": "Today"
     }
    ],
-   "latest_label": "Wed",
+   "latest_label": "Today",
    "lifts_open": 12,
    "lifts_total": 26,
-   "new24_cm": 1,
-   "new48_cm": 11,
-   "recent_total_cm": 15,
+   "new24_cm": 15,
+   "new48_cm": 16,
+   "recent_total_cm": 28,
    "runs_open": 81,
    "runs_total": 295,
    "source_name": "OnTheSnow",
-   "summit_cm": 112,
-   "updated": "2026-12-09",
+   "summit_cm": 119,
+   "updated": "2026-12-10",
    "url": "https://www.onthesnow.com/british-columbia/whistler-blackcomb/skireport"
   }
  },
