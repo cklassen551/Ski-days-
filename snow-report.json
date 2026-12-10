@@ -2,16 +2,12 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-10T03:58-07:00",
+ "generated": "2026-12-10T05:50-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 76,
    "closed": false,
    "days": [
-    {
-     "cm": 0,
-     "label": "Sat"
-    },
     {
      "cm": 0,
      "label": "Sun"
@@ -27,14 +23,18 @@
     {
      "cm": 5,
      "label": "Wed"
+    },
+    {
+     "cm": 3,
+     "label": "Today"
     }
    ],
-   "latest_label": "Wed",
+   "latest_label": "Today",
    "lifts_open": 5,
    "lifts_total": 16,
-   "new24_cm": 5,
-   "new48_cm": 6,
-   "recent_total_cm": 5,
+   "new24_cm": 3,
+   "new48_cm": 8,
+   "recent_total_cm": 8,
    "runs_open": 9,
    "runs_total": 119,
    "source_name": "OnTheSnow",
@@ -86,13 +86,9 @@
    "url": "https://www.onthesnow.com/british-columbia/fernie-alpine/skireport"
   },
   "kickinghorse": {
-   "base_cm": 66,
+   "base_cm": 69,
    "closed": true,
    "days": [
-    {
-     "cm": 0,
-     "label": "Sat"
-    },
     {
      "cm": 0,
      "label": "Sun"
@@ -108,16 +104,20 @@
     {
      "cm": 18,
      "label": "Wed"
+    },
+    {
+     "cm": 5,
+     "label": "Today"
     }
    ],
-   "latest_label": "Wed",
+   "latest_label": "Today",
    "lifts_open": 0,
    "lifts_total": 5,
-   "new24_cm": 18,
-   "new48_cm": 20,
-   "recent_total_cm": 23,
+   "new24_cm": 5,
+   "new48_cm": 23,
+   "recent_total_cm": 28,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-09",
+   "updated": "2026-12-10",
    "url": "https://www.onthesnow.com/british-columbia/kicking-horse/skireport"
   },
   "kimberley": {
@@ -153,21 +153,21 @@
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
-   "base_cm": 50,
+   "base_cm": 49,
    "closed": false,
    "lifts_open": 8,
    "lifts_total": 13,
-   "mid_cm": 42,
-   "mid_new24_cm": 13,
-   "mid_new7_cm": 16,
-   "mid_overnight_cm": 3,
-   "mid_season_cm": 76,
-   "new24_cm": 16,
-   "new7_cm": 19,
-   "overnight_cm": 4,
+   "mid_cm": 41,
+   "mid_new24_cm": 2,
+   "mid_new7_cm": 18,
+   "mid_overnight_cm": 2,
+   "mid_season_cm": 78,
+   "new24_cm": 2,
+   "new7_cm": 22,
+   "overnight_cm": 2,
    "runs_open": 2,
    "runs_total": 171,
-   "season_cm": 91,
+   "season_cm": 93,
    "source_name": "Lake Louise snow report",
    "summit_cm": 51,
    "updated": "2026-12-10",
@@ -217,10 +217,6 @@
    "days": [
     {
      "cm": 0,
-     "label": "Sat"
-    },
-    {
-     "cm": 0,
      "label": "Sun"
     },
     {
@@ -234,19 +230,23 @@
     {
      "cm": 2,
      "label": "Wed"
+    },
+    {
+     "cm": 0,
+     "label": "Today"
     }
    ],
-   "latest_label": "Wed",
+   "latest_label": "Today",
    "lifts_open": 3,
    "lifts_total": 6,
-   "new24_cm": 2,
-   "new48_cm": 3,
+   "new24_cm": 0,
+   "new48_cm": 2,
    "recent_total_cm": 3,
    "runs_open": 8,
    "runs_total": 75,
    "source_name": "OnTheSnow",
    "summit_cm": 41,
-   "updated": "2026-12-09",
+   "updated": "2026-12-10",
    "url": "https://www.onthesnow.com/alberta/nakiska-ski-area/skireport"
   },
   "norquay": {
@@ -322,7 +322,7 @@
    "runs_total": 144,
    "source_name": "OnTheSnow",
    "summit_cm": 41,
-   "updated": "2026-12-09",
+   "updated": "2026-12-10",
    "url": "https://www.onthesnow.com/british-columbia/panorama-mountain-village/skireport"
   },
   "revelstoke": {
@@ -397,21 +397,20 @@
    "url": "https://www.onthesnow.com/british-columbia/sun-peaks/skireport"
   },
   "sunshine": {
-   "base_cm": 85,
+   "base_cm": 81,
    "closed": false,
    "lifts_open": 6,
    "lifts_total": 12,
-   "mid_cm": 68,
-   "mid_new7_cm": 21,
-   "new24_cm": 17,
+   "mid_cm": 65,
+   "mid_new7_cm": 22,
+   "new24_cm": 1,
    "new7_cm": 21,
-   "overnight_cm": 10,
    "runs_open": 34,
    "runs_total": 140,
    "season_cm": 118,
    "source_name": "Sunshine Village mountain report",
    "summit_cm": 84,
-   "updated": "2026-12-09",
+   "updated": "2026-12-10",
    "upper_label": "Upper mountain",
    "url": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions"
   },
