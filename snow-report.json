@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-11T02:11-07:00",
+ "generated": "2026-12-11T03:56-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 81,
@@ -113,13 +113,9 @@
    "url": "https://www.onthesnow.com/british-columbia/fernie-alpine/skireport"
   },
   "kickinghorse": {
-   "base_cm": 69,
+   "base_cm": 89,
    "closed": true,
    "days": [
-    {
-     "cm": 0,
-     "label": "Sun"
-    },
     {
      "cm": 1,
      "label": "Mon"
@@ -135,16 +131,20 @@
     {
      "cm": 5,
      "label": "Thu"
+    },
+    {
+     "cm": 0,
+     "label": "Today"
     }
    ],
-   "latest_label": "Thu",
+   "latest_label": "Today",
    "lifts_open": 0,
    "lifts_total": 5,
-   "new24_cm": 5,
-   "new48_cm": 23,
+   "new24_cm": 0,
+   "new48_cm": 5,
    "recent_total_cm": 28,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "url": "https://www.onthesnow.com/british-columbia/kicking-horse/skireport"
   },
   "kimberley": {
