@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-11T07:59-07:00",
+ "generated": "2026-12-11T11:37-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 84,
@@ -354,7 +354,7 @@
    "url": "https://www.onthesnow.com/british-columbia/panorama-mountain-village/skireport"
   },
   "revelstoke": {
-   "closed": true,
+   "closed": false,
    "days": [
     {
      "cm": 8,
@@ -378,9 +378,14 @@
     }
    ],
    "latest_label": "Today",
+   "lifts_open": 3,
+   "lifts_total": 5,
+   "mid_cm": 109,
    "new24_cm": 18,
    "new48_cm": 38,
    "recent_total_cm": 64,
+   "runs_open": 20,
+   "runs_total": 42,
    "source_name": "OnTheSnow",
    "updated": "2026-12-11",
    "url": "https://www.onthesnow.com/british-columbia/revelstoke-mountain/skireport"
@@ -438,7 +443,7 @@
    "runs_total": 140,
    "season_cm": 143,
    "source_name": "Sunshine Village mountain report",
-   "summit_cm": 99,
+   "summit_cm": 91,
    "updated": "2026-12-11",
    "upper_label": "Upper mountain",
    "url": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions"
