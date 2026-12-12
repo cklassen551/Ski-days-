@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-11T17:17-07:00",
+ "generated": "2026-12-11T19:57-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 84,
@@ -149,32 +149,6 @@
   },
   "kimberley": {
    "closed": true,
-   "days": [
-    {
-     "cm": 0,
-     "label": "Sun"
-    },
-    {
-     "cm": 0,
-     "label": "Mon"
-    },
-    {
-     "cm": 0,
-     "label": "Tue"
-    },
-    {
-     "cm": 8,
-     "label": "Wed"
-    },
-    {
-     "cm": 0,
-     "label": "Thu"
-    }
-   ],
-   "latest_label": "Thu",
-   "new24_cm": 0,
-   "new48_cm": 8,
-   "recent_total_cm": 8,
    "source_name": "OnTheSnow",
    "updated": "2026-12-10",
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
