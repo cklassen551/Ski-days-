@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-12T01:55-07:00",
+ "generated": "2026-12-12T03:36-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 84,
@@ -44,35 +44,9 @@
   },
   "castle": {
    "closed": false,
-   "days": [
-    {
-     "cm": 0,
-     "label": "Sun"
-    },
-    {
-     "cm": 0,
-     "label": "Mon"
-    },
-    {
-     "cm": 10,
-     "label": "Tue"
-    },
-    {
-     "cm": 0,
-     "label": "Wed"
-    },
-    {
-     "cm": 0,
-     "label": "Thu"
-    }
-   ],
-   "latest_label": "Thu",
    "lifts_open": 3,
    "lifts_total": 7,
    "mid_cm": 38,
-   "new24_cm": 0,
-   "new48_cm": 0,
-   "recent_total_cm": 10,
    "source_name": "OnTheSnow",
    "updated": "2026-12-10",
    "url": "https://www.onthesnow.com/alberta/castle-mountain/skireport"
