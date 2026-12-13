@@ -1,9 +1,8 @@
 {
  "errors": {
-  "nakiska": "implausible: mid_cm=6060 out of range",
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-13T02:09-07:00",
+ "generated": "2026-12-13T05:19-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 81,
@@ -116,13 +115,9 @@
    "url": "https://www.onthesnow.com/british-columbia/fernie-alpine/skireport"
   },
   "kickinghorse": {
-   "base_cm": 84,
+   "base_cm": 79,
    "closed": true,
    "days": [
-    {
-     "cm": 2,
-     "label": "Tue"
-    },
     {
      "cm": 18,
      "label": "Wed"
@@ -138,16 +133,20 @@
     {
      "cm": 2,
      "label": "Sat"
+    },
+    {
+     "cm": 1,
+     "label": "Today"
     }
    ],
-   "latest_label": "Sat",
+   "latest_label": "Today",
    "lifts_open": 0,
    "lifts_total": 5,
-   "new24_cm": 2,
-   "new48_cm": 25,
+   "new24_cm": 1,
+   "new48_cm": 3,
    "recent_total_cm": 51,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "url": "https://www.onthesnow.com/british-columbia/kicking-horse/skireport"
   },
   "kimberley": {
@@ -183,21 +182,21 @@
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
-   "base_cm": 96,
+   "base_cm": 72,
    "closed": false,
    "lifts_open": 11,
    "lifts_total": 13,
-   "mid_cm": 80,
-   "mid_new24_cm": 25,
-   "mid_new7_cm": 67,
-   "mid_overnight_cm": 1,
-   "mid_season_cm": 127,
-   "new24_cm": 30,
-   "new7_cm": 80,
-   "overnight_cm": 1,
+   "mid_cm": 60,
+   "mid_new24_cm": 1,
+   "mid_new7_cm": 68,
+   "mid_overnight_cm": 0,
+   "mid_season_cm": 128,
+   "new24_cm": 1,
+   "new7_cm": 83,
+   "overnight_cm": 0,
    "runs_open": 21,
    "runs_total": 171,
-   "season_cm": 152,
+   "season_cm": 154,
    "source_name": "Lake Louise snow report",
    "summit_cm": 97,
    "updated": "2026-12-13",
@@ -242,17 +241,9 @@
    "url": "https://www.onthesnow.com/alberta/marmot-basin/skireport"
   },
   "nakiska": {
-   "base_cm": 38,
+   "base_cm": 58,
    "closed": false,
    "days": [
-    {
-     "cm": 0,
-     "label": "Mon"
-    },
-    {
-     "cm": 1,
-     "label": "Tue"
-    },
     {
      "cm": 2,
      "label": "Wed"
@@ -264,23 +255,28 @@
     {
      "cm": 23,
      "label": "Fri"
+    },
+    {
+     "cm": 3,
+     "label": "Sat"
+    },
+    {
+     "cm": 0,
+     "label": "Today"
     }
    ],
-   "error": "implausible: mid_cm=6060 out of range",
-   "latest_label": "Fri",
+   "latest_label": "Today",
    "lifts_open": 3,
    "lifts_total": 6,
-   "mid_cm": 41,
-   "new24_cm": 23,
-   "new48_cm": 24,
-   "recent_total_cm": 25,
+   "mid_cm": 61,
+   "new24_cm": 0,
+   "new48_cm": 3,
+   "recent_total_cm": 28,
    "runs_open": 8,
    "runs_total": 75,
    "source_name": "OnTheSnow",
-   "stale": true,
-   "stale_since": "2026-12-12T07:38-07:00",
-   "summit_cm": 41,
-   "updated": "2026-12-11",
+   "summit_cm": 61,
+   "updated": "2026-12-13",
    "url": "https://www.onthesnow.com/alberta/nakiska-ski-area/skireport"
   },
   "norquay": {
@@ -326,10 +322,6 @@
    "closed": false,
    "days": [
     {
-     "cm": 1,
-     "label": "Tue"
-    },
-    {
      "cm": 10,
      "label": "Wed"
     },
@@ -344,13 +336,17 @@
     {
      "cm": 1,
      "label": "Sat"
+    },
+    {
+     "cm": 1,
+     "label": "Today"
     }
    ],
-   "latest_label": "Sat",
+   "latest_label": "Today",
    "lifts_open": 9,
    "lifts_total": 11,
    "new24_cm": 1,
-   "new48_cm": 6,
+   "new48_cm": 2,
    "recent_total_cm": 18,
    "runs_open": 15,
    "runs_total": 144,
@@ -436,21 +432,20 @@
    "url": "https://www.onthesnow.com/british-columbia/sun-peaks/skireport"
   },
   "sunshine": {
-   "base_cm": 105,
+   "base_cm": 98,
    "closed": false,
    "lifts_open": 9,
    "lifts_total": 12,
-   "mid_cm": 83,
-   "mid_new7_cm": 57,
-   "new24_cm": 11,
-   "new7_cm": 58,
-   "overnight_cm": 1,
+   "mid_cm": 77,
+   "mid_new7_cm": 58,
+   "new24_cm": 1,
+   "new7_cm": 59,
    "runs_open": 62,
    "runs_total": 140,
-   "season_cm": 155,
+   "season_cm": 156,
    "source_name": "Sunshine Village mountain report",
    "summit_cm": 104,
-   "updated": "2026-12-12",
+   "updated": "2026-12-13",
    "upper_label": "Upper mountain",
    "url": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions"
   },
