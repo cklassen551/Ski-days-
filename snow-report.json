@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-13T14:19-07:00",
+ "generated": "2026-12-13T16:18-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 86,
@@ -441,11 +441,11 @@
    "new24_cm": 1,
    "new7_cm": 60,
    "overnight_cm": 1,
-   "runs_open": 66,
+   "runs_open": 68,
    "runs_total": 140,
    "season_cm": 156,
    "source_name": "Sunshine Village mountain report",
-   "summit_cm": 104,
+   "summit_cm": 99,
    "updated": "2026-12-13",
    "upper_label": "Upper mountain",
    "url": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions"
