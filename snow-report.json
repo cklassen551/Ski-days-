@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-14T04:14-07:00",
+ "generated": "2026-12-14T06:04-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 86,
@@ -119,10 +119,6 @@
    "closed": true,
    "days": [
     {
-     "cm": 18,
-     "label": "Wed"
-    },
-    {
      "cm": 5,
      "label": "Thu"
     },
@@ -137,16 +133,20 @@
     {
      "cm": 1,
      "label": "Sun"
+    },
+    {
+     "cm": 5,
+     "label": "Today"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Today",
    "lifts_open": 0,
    "lifts_total": 5,
-   "new24_cm": 1,
-   "new48_cm": 3,
-   "recent_total_cm": 51,
+   "new24_cm": 5,
+   "new48_cm": 6,
+   "recent_total_cm": 36,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "url": "https://www.onthesnow.com/british-columbia/kicking-horse/skireport"
   },
   "kimberley": {
@@ -322,10 +322,6 @@
    "closed": false,
    "days": [
     {
-     "cm": 10,
-     "label": "Wed"
-    },
-    {
      "cm": 1,
      "label": "Thu"
     },
@@ -340,19 +336,23 @@
     {
      "cm": 1,
      "label": "Sun"
+    },
+    {
+     "cm": 1,
+     "label": "Today"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Today",
    "lifts_open": 9,
    "lifts_total": 11,
    "new24_cm": 1,
    "new48_cm": 2,
-   "recent_total_cm": 18,
+   "recent_total_cm": 10,
    "runs_open": 19,
    "runs_total": 144,
    "source_name": "OnTheSnow",
    "summit_cm": 43,
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "url": "https://www.onthesnow.com/british-columbia/panorama-mountain-village/skireport"
   },
   "revelstoke": {
@@ -432,21 +432,20 @@
    "url": "https://www.onthesnow.com/british-columbia/sun-peaks/skireport"
   },
   "sunshine": {
-   "base_cm": 98,
+   "base_cm": 97,
    "closed": false,
    "lifts_open": 9,
    "lifts_total": 12,
-   "mid_cm": 78,
-   "mid_new7_cm": 58,
-   "new24_cm": 1,
+   "mid_cm": 75,
+   "mid_new7_cm": 60,
+   "new24_cm": 2,
    "new7_cm": 60,
-   "overnight_cm": 1,
    "runs_open": 68,
    "runs_total": 140,
-   "season_cm": 156,
+   "season_cm": 157,
    "source_name": "Sunshine Village mountain report",
    "summit_cm": 99,
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "upper_label": "Upper mountain",
    "url": "https://www.skibanff.com/the-mountain/mountain-report/current-conditions"
   },
