@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-14T01:50-07:00",
+ "generated": "2026-12-14T04:14-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 86,
@@ -182,17 +182,17 @@
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
-   "base_cm": 72,
+   "base_cm": 70,
    "closed": false,
    "lifts_open": 11,
    "lifts_total": 13,
-   "mid_cm": 60,
-   "mid_new24_cm": 1,
-   "mid_new7_cm": 68,
+   "mid_cm": 58,
+   "mid_new24_cm": 0,
+   "mid_new7_cm": 67,
    "mid_overnight_cm": 0,
    "mid_season_cm": 128,
-   "new24_cm": 1,
-   "new7_cm": 83,
+   "new24_cm": 0,
+   "new7_cm": 80,
    "overnight_cm": 0,
    "runs_open": 28,
    "runs_total": 171,
@@ -245,10 +245,6 @@
    "closed": false,
    "days": [
     {
-     "cm": 2,
-     "label": "Wed"
-    },
-    {
      "cm": 1,
      "label": "Thu"
     },
@@ -263,20 +259,24 @@
     {
      "cm": 0,
      "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Today"
     }
    ],
-   "latest_label": "Sun",
+   "latest_label": "Today",
    "lifts_open": 3,
    "lifts_total": 6,
    "mid_cm": 61,
    "new24_cm": 0,
-   "new48_cm": 3,
-   "recent_total_cm": 28,
+   "new48_cm": 0,
+   "recent_total_cm": 25,
    "runs_open": 8,
    "runs_total": 75,
    "source_name": "OnTheSnow",
    "summit_cm": 61,
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "url": "https://www.onthesnow.com/alberta/nakiska-ski-area/skireport"
   },
   "norquay": {
