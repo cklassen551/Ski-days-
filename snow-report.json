@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-15T08:53-07:00",
+ "generated": "2026-12-15T10:44-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 91,
@@ -44,13 +44,39 @@
   },
   "castle": {
    "closed": false,
+   "days": [
+    {
+     "cm": 5,
+     "label": "Fri"
+    },
+    {
+     "cm": 38,
+     "label": "Sat"
+    },
+    {
+     "cm": 5,
+     "label": "Sun"
+    },
+    {
+     "cm": 0,
+     "label": "Mon"
+    },
+    {
+     "cm": 5,
+     "label": "Today"
+    }
+   ],
+   "latest_label": "Today",
    "lifts_open": 4,
    "lifts_total": 7,
-   "mid_cm": 38,
+   "mid_cm": 64,
+   "new24_cm": 5,
+   "new48_cm": 5,
+   "recent_total_cm": 51,
    "runs_open": 34,
    "runs_total": 117,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-13",
+   "updated": "2026-12-15",
    "url": "https://www.onthesnow.com/alberta/castle-mountain/skireport"
   },
   "fernie": {
@@ -129,10 +155,6 @@
    "days": [
     {
      "cm": 0,
-     "label": "Thu"
-    },
-    {
-     "cm": 0,
      "label": "Fri"
     },
     {
@@ -146,14 +168,18 @@
     {
      "cm": 0,
      "label": "Mon"
+    },
+    {
+     "cm": 5,
+     "label": "Today"
     }
    ],
-   "latest_label": "Mon",
-   "new24_cm": 0,
-   "new48_cm": 0,
-   "recent_total_cm": 0,
+   "latest_label": "Today",
+   "new24_cm": 5,
+   "new48_cm": 5,
+   "recent_total_cm": 5,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
