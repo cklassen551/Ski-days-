@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-14T17:28-07:00",
+ "generated": "2026-12-14T21:58-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 89,
@@ -100,17 +100,19 @@
      "label": "Sun"
     },
     {
-     "cm": 23,
+     "cm": 0,
      "label": "Mon"
     }
    ],
    "latest_label": "Mon",
-   "new24_cm": 23,
-   "new48_cm": 28,
-   "recent_total_cm": 38,
+   "new24_cm": 0,
+   "new48_cm": 5,
+   "recent_total_cm": 15,
+   "runs_open": 15,
+   "runs_total": 145,
    "source_name": "OnTheSnow",
    "summit_cm": 61,
-   "updated": "2026-12-14",
+   "updated": "2026-12-15",
    "url": "https://www.onthesnow.com/british-columbia/fernie-alpine/skireport"
   },
   "kickinghorse": {
