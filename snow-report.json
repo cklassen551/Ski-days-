@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-15T18:29-07:00",
+ "generated": "2026-12-15T19:56-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 91,
@@ -80,7 +80,7 @@
    "url": "https://www.onthesnow.com/alberta/castle-mountain/skireport"
   },
   "fernie": {
-   "base_cm": 66,
+   "base_cm": 79,
    "closed": false,
    "days": [
     {
@@ -100,19 +100,21 @@
      "label": "Mon"
     },
     {
-     "cm": 8,
+     "cm": 13,
      "label": "Tue"
     }
    ],
    "latest_label": "Tue",
-   "new24_cm": 8,
-   "new48_cm": 8,
-   "recent_total_cm": 18,
+   "lifts_open": 4,
+   "lifts_total": 10,
+   "new24_cm": 13,
+   "new48_cm": 13,
+   "recent_total_cm": 23,
    "runs_open": 15,
    "runs_total": 145,
    "source_name": "OnTheSnow",
-   "summit_cm": 66,
-   "updated": "2026-12-15",
+   "summit_cm": 79,
+   "updated": "2026-12-16",
    "url": "https://www.onthesnow.com/british-columbia/fernie-alpine/skireport"
   },
   "kickinghorse": {
