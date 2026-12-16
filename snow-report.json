@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-16T07:13-07:00",
+ "generated": "2026-12-16T08:05-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 91,
@@ -157,10 +157,6 @@
    "days": [
     {
      "cm": 0,
-     "label": "Fri"
-    },
-    {
-     "cm": 0,
      "label": "Sat"
     },
     {
@@ -174,14 +170,18 @@
     {
      "cm": 5,
      "label": "Tue"
+    },
+    {
+     "cm": 0,
+     "label": "Today"
     }
    ],
-   "latest_label": "Tue",
-   "new24_cm": 5,
+   "latest_label": "Today",
+   "new24_cm": 0,
    "new48_cm": 5,
    "recent_total_cm": 5,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
@@ -359,13 +359,9 @@
    "url": "https://www.onthesnow.com/british-columbia/panorama-mountain-village/skireport"
   },
   "revelstoke": {
-   "base_cm": 117,
+   "base_cm": 112,
    "closed": false,
    "days": [
-    {
-     "cm": 18,
-     "label": "Fri"
-    },
     {
      "cm": 0,
      "label": "Sat"
@@ -381,20 +377,24 @@
     {
      "cm": 15,
      "label": "Tue"
+    },
+    {
+     "cm": 2,
+     "label": "Today"
     }
    ],
-   "latest_label": "Tue",
-   "lifts_open": 4,
+   "latest_label": "Today",
+   "lifts_open": 3,
    "lifts_total": 5,
-   "mid_cm": 117,
-   "new24_cm": 15,
-   "new48_cm": 20,
-   "recent_total_cm": 46,
+   "mid_cm": 112,
+   "new24_cm": 2,
+   "new48_cm": 17,
+   "recent_total_cm": 30,
    "runs_open": 20,
    "runs_total": 42,
    "source_name": "OnTheSnow",
-   "summit_cm": 117,
-   "updated": "2026-12-15",
+   "summit_cm": 112,
+   "updated": "2026-12-16",
    "url": "https://www.onthesnow.com/british-columbia/revelstoke-mountain/skireport"
   },
   "sunpeaks": {
@@ -443,7 +443,7 @@
    "lifts_total": 12,
    "mid_cm": 74,
    "mid_new7_cm": 44,
-   "new24_cm": 2,
+   "new24_cm": 3,
    "new7_cm": 44,
    "overnight_cm": 2,
    "runs_open": 70,
