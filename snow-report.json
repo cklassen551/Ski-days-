@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-16T00:19-07:00",
+ "generated": "2026-12-16T04:02-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 91,
@@ -122,10 +122,6 @@
    "closed": true,
    "days": [
     {
-     "cm": 23,
-     "label": "Fri"
-    },
-    {
      "cm": 2,
      "label": "Sat"
     },
@@ -138,18 +134,22 @@
      "label": "Mon"
     },
     {
-     "cm": 0,
+     "cm": 5,
      "label": "Tue"
+    },
+    {
+     "cm": 2,
+     "label": "Today"
     }
    ],
-   "latest_label": "Tue",
+   "latest_label": "Today",
    "lifts_open": 0,
    "lifts_total": 5,
-   "new24_cm": 0,
-   "new48_cm": 5,
-   "recent_total_cm": 30,
+   "new24_cm": 2,
+   "new48_cm": 7,
+   "recent_total_cm": 15,
    "source_name": "OnTheSnow",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "url": "https://www.onthesnow.com/british-columbia/kicking-horse/skireport"
   },
   "kimberley": {
@@ -248,10 +248,6 @@
    "closed": false,
    "days": [
     {
-     "cm": 23,
-     "label": "Fri"
-    },
-    {
      "cm": 3,
      "label": "Sat"
     },
@@ -266,15 +262,19 @@
     {
      "cm": 0,
      "label": "Tue"
+    },
+    {
+     "cm": 0,
+     "label": "Today"
     }
    ],
-   "latest_label": "Tue",
+   "latest_label": "Today",
    "lifts_open": 3,
    "lifts_total": 6,
    "mid_cm": 61,
    "new24_cm": 0,
    "new48_cm": 0,
-   "recent_total_cm": 25,
+   "recent_total_cm": 3,
    "runs_open": 8,
    "runs_total": 75,
    "source_name": "OnTheSnow",
