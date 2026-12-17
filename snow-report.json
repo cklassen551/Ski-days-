@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-17T08:54-07:00",
+ "generated": "2026-12-17T10:50-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 89,
@@ -35,7 +35,7 @@
    "new24_cm": 5,
    "new48_cm": 6,
    "recent_total_cm": 20,
-   "runs_open": 9,
+   "runs_open": 64,
    "runs_total": 119,
    "source_name": "OnTheSnow",
    "summit_cm": 89,
