@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-17T04:53-07:00",
+ "generated": "2026-12-17T06:17-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 91,
@@ -105,12 +105,12 @@
     }
    ],
    "latest_label": "Today",
-   "lifts_open": 4,
+   "lifts_open": 5,
    "lifts_total": 10,
    "new24_cm": 0,
    "new48_cm": 10,
    "recent_total_cm": 28,
-   "runs_open": 28,
+   "runs_open": 30,
    "runs_total": 145,
    "source_name": "OnTheSnow",
    "summit_cm": 76,
@@ -248,10 +248,6 @@
    "closed": false,
    "days": [
     {
-     "cm": 3,
-     "label": "Sat"
-    },
-    {
      "cm": 0,
      "label": "Sun"
     },
@@ -266,15 +262,19 @@
     {
      "cm": 0,
      "label": "Wed"
+    },
+    {
+     "cm": 0,
+     "label": "Today"
     }
    ],
-   "latest_label": "Wed",
+   "latest_label": "Today",
    "lifts_open": 3,
    "lifts_total": 6,
    "mid_cm": 51,
    "new24_cm": 0,
    "new48_cm": 0,
-   "recent_total_cm": 3,
+   "recent_total_cm": 0,
    "runs_open": 8,
    "runs_total": 75,
    "source_name": "OnTheSnow",
@@ -337,7 +337,7 @@
      "label": "Mon"
     },
     {
-     "cm": 1,
+     "cm": 5,
      "label": "Tue"
     },
     {
@@ -349,8 +349,8 @@
    "lifts_open": 9,
    "lifts_total": 11,
    "new24_cm": 0,
-   "new48_cm": 1,
-   "recent_total_cm": 5,
+   "new48_cm": 5,
+   "recent_total_cm": 8,
    "runs_open": 21,
    "runs_total": 144,
    "source_name": "OnTheSnow",
