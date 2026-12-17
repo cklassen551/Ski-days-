@@ -2,7 +2,7 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-16T18:20-07:00",
+ "generated": "2026-12-17T00:19-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 91,
@@ -202,7 +202,7 @@
    "season_cm": 157,
    "source_name": "Lake Louise snow report",
    "summit_cm": 64,
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "upper_label": "Back Bowls",
    "url": "https://reports.skilouise.com/"
   },
