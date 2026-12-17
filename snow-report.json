@@ -2,10 +2,10 @@
  "errors": {
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-17T08:00-07:00",
+ "generated": "2026-12-17T08:54-07:00",
  "hills": {
   "bigwhite": {
-   "base_cm": 94,
+   "base_cm": 89,
    "closed": false,
    "days": [
     {
@@ -38,7 +38,7 @@
    "runs_open": 9,
    "runs_total": 119,
    "source_name": "OnTheSnow",
-   "summit_cm": 94,
+   "summit_cm": 89,
    "updated": "2026-12-17",
    "url": "https://www.onthesnow.com/british-columbia/big-white/skireport"
   },
@@ -80,7 +80,7 @@
    "url": "https://www.onthesnow.com/alberta/castle-mountain/skireport"
   },
   "fernie": {
-   "base_cm": 76,
+   "base_cm": 71,
    "closed": false,
    "days": [
     {
@@ -100,20 +100,20 @@
      "label": "Wed"
     },
     {
-     "cm": 0,
+     "cm": 3,
      "label": "Today"
     }
    ],
    "latest_label": "Today",
    "lifts_open": 5,
    "lifts_total": 10,
-   "new24_cm": 0,
-   "new48_cm": 10,
-   "recent_total_cm": 28,
+   "new24_cm": 3,
+   "new48_cm": 13,
+   "recent_total_cm": 33,
    "runs_open": 30,
    "runs_total": 145,
    "source_name": "OnTheSnow",
-   "summit_cm": 76,
+   "summit_cm": 71,
    "updated": "2026-12-17",
    "url": "https://www.onthesnow.com/british-columbia/fernie-alpine/skireport"
   },
@@ -402,10 +402,6 @@
    "closed": false,
    "days": [
     {
-     "cm": 0,
-     "label": "Sat"
-    },
-    {
      "cm": 3,
      "label": "Sun"
     },
@@ -420,14 +416,18 @@
     {
      "cm": 0,
      "label": "Wed"
+    },
+    {
+     "cm": 0,
+     "label": "Today"
     }
    ],
-   "latest_label": "Wed",
+   "latest_label": "Today",
    "lifts_open": 13,
    "lifts_total": 13,
    "mid_cm": 74,
    "new24_cm": 0,
-   "new48_cm": 5,
+   "new48_cm": 0,
    "recent_total_cm": 8,
    "runs_open": 60,
    "runs_total": 144,
