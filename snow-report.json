@@ -1,20 +1,20 @@
 {
  "errors": {
   "bigwhite": "implausible: no snow numbers found",
-  "castle": "alberta/castle-mountain-resort: HTTP Error 503: Service Unavailable",
+  "castle": "implausible: no snow numbers found",
   "fernie": "implausible: no snow numbers found",
   "kickinghorse": "implausible: no snow numbers found",
-  "kimberley": "british-columbia/kimberley: HTTP Error 503: Service Unavailable",
-  "marmot": "canada/marmot-basin: HTTP Error 503: Service Unavailable",
-  "nakiska": "canada/nakiska-ski-area: HTTP Error 503: Service Unavailable",
-  "norquay": "alberta/banff-norquay: The read operation timed out",
+  "kimberley": "implausible: no snow numbers found",
+  "marmot": "implausible: no snow numbers found",
+  "nakiska": "implausible: no snow numbers found",
+  "norquay": "implausible: no snow numbers found",
   "panorama": "implausible: no snow numbers found",
   "revelstoke": "implausible: no snow numbers found",
   "sunpeaks": "implausible: no snow numbers found",
   "whistler": "implausible: no snow numbers found",
-  "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 503: Service Unavailable"
+  "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-21T09:00-07:00",
+ "generated": "2026-12-22T00:28-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 89,
@@ -176,7 +176,7 @@
    "season_cm": 209,
    "source_name": "Lake Louise snow report",
    "summit_cm": 86,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "upper_label": "Back Bowls",
    "url": "https://reports.skilouise.com/"
   },
