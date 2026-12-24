@@ -5,8 +5,6 @@
   "fernie": "implausible: no snow numbers found",
   "kickinghorse": "implausible: no snow numbers found",
   "kimberley": "implausible: no snow numbers found",
-  "louise": "implausible: no snow numbers found",
-  "louise_resort": "resort page not readable; using OnTheSnow",
   "marmot": "implausible: no snow numbers found",
   "nakiska": "implausible: no snow numbers found",
   "norquay": "implausible: no snow numbers found",
@@ -16,7 +14,7 @@
   "whistler": "implausible: no snow numbers found",
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-23T23:02-07:00",
+ "generated": "2026-12-24T00:27-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 89,
@@ -165,7 +163,6 @@
   "louise": {
    "base_cm": 78,
    "closed": false,
-   "error": "implausible: no snow numbers found",
    "lifts_open": 13,
    "lifts_total": 13,
    "mid_cm": 65,
@@ -178,10 +175,8 @@
    "overnight_cm": 0,
    "season_cm": 208,
    "source_name": "Lake Louise snow report",
-   "stale": true,
-   "stale_since": "2026-12-23T23:02-07:00",
    "summit_cm": 79,
-   "updated": "2026-12-23",
+   "updated": "2026-12-24",
    "upper_label": "Back Bowls",
    "url": "https://reports.skilouise.com/"
   },
