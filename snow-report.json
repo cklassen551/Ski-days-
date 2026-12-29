@@ -14,7 +14,7 @@
   "whistler": "implausible: no snow numbers found",
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-29T06:18-07:00",
+ "generated": "2026-12-29T08:02-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 89,
@@ -429,13 +429,13 @@
    "url": "https://www.onthesnow.com/british-columbia/sun-peaks/skireport"
   },
   "sunshine": {
-   "base_cm": 130,
+   "base_cm": 129,
    "closed": false,
    "lifts_open": 12,
    "lifts_total": 12,
-   "mid_cm": 96,
-   "mid_new7_cm": 33,
-   "new7_cm": 42,
+   "mid_cm": 95,
+   "mid_new7_cm": 36,
+   "new7_cm": 45,
    "season_cm": 253,
    "source_name": "Sunshine Village mountain report",
    "summit_cm": 130,
