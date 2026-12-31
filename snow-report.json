@@ -14,7 +14,7 @@
   "whistler": "implausible: no snow numbers found",
   "winsport": "alberta/winsport-canada-olympic-park: HTTP Error 404: Not Found"
  },
- "generated": "2026-12-31T07:14-07:00",
+ "generated": "2026-12-31T08:07-07:00",
  "hills": {
   "bigwhite": {
    "base_cm": 89,
@@ -161,19 +161,19 @@
    "url": "https://www.onthesnow.com/british-columbia/kimberley/skireport"
   },
   "louise": {
-   "base_cm": 77,
+   "base_cm": 79,
    "closed": false,
    "lifts_open": 13,
    "lifts_total": 13,
-   "mid_cm": 64,
-   "mid_new24_cm": 1,
-   "mid_new7_cm": 19,
-   "mid_overnight_cm": 1,
-   "mid_season_cm": 192,
-   "new24_cm": 1,
-   "new7_cm": 23,
-   "overnight_cm": 1,
-   "season_cm": 230,
+   "mid_cm": 66,
+   "mid_new24_cm": 3,
+   "mid_new7_cm": 21,
+   "mid_overnight_cm": 3,
+   "mid_season_cm": 194,
+   "new24_cm": 4,
+   "new7_cm": 25,
+   "overnight_cm": 4,
+   "season_cm": 233,
    "source_name": "Lake Louise snow report",
    "summit_cm": 76,
    "updated": "2026-12-31",
